@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- config:urls --><link rel="canonical" href="https://ringmefor.github.io/help.html"><meta property="og:url" content="https://ringmefor.github.io/help.html"><meta property="og:image" content="https://ringmefor.github.io/images/og.png"><!-- /config:urls -->
+<!-- config:urls --><link rel="canonical" href="https://ringmefor.github.io/help.html"><meta property="og:url" content="https://ringmefor.github.io/help.html"><meta property="og:site_name" content="RingMeFor"><meta property="og:image" content="https://ringmefor.github.io/images/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ring me for what I name. Two notifications stayed quiet, and an alarm on the Lock Screen at 6:48 rings for Slack, #sre: Database unreachable."><!-- /config:urls -->
 <!-- config:smart-banner --><meta name="apple-itunes-app" content="app-id=6828677351"><!-- /config:smart-banner -->
 <title>Help: RingMeFor, notification alarm for iPhone</title>
 <meta name="description" content="Help for RingMeFor: what to check when it didn't ring, setting it up, stopping an alarm, Pro, and answers to common questions.">
@@ -16,7 +16,279 @@
 <link rel="icon" href="images/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preload" href="fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=186e6649">
+<link rel="stylesheet" href="site.css?v=2b61d2b0">
+<!-- config:faq --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "I'm on iOS 26.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "RingMeFor needs iOS 27 or later, because the Shortcuts automation it relies on, “When I receive a notification from…”, came with iOS 27. To update, open Settings → General → Software Update."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need to keep RingMeFor open?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. When a notification arrives from one of the RingMeFor shortcut's apps, iOS runs the shortcut, which starts RingMeFor for a moment to check it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use it on an iPad, or on more than one iPhone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "RingMeFor is made for iPhone. It may install on an iPad, but it isn't made or tested for one. On a second iPhone, Sync with iCloud (Settings → Your Data) brings your apps, groups, rules and alarm settings over and keeps them the same on both. Each iPhone still needs the RingMeFor shortcut and its automation: if you use iCloud for Shortcuts, the shortcut may already be there with its automation switched off, so turn it on (open the shortcut, tap Edit, then the round arrow next to +) and check Allow Running When Locked. History stays on each iPhone. Pro works on every iPhone signed in with the Apple Account you bought it with."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can it ring for calls, texts or iMessages?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, for texts, iMessages and missed calls: Messages and Phone are among RingMeFor's ready-made apps. Add them in RingMeFor and to the RingMeFor shortcut like any other app. Phone's first rule rings when the same caller calls twice within 5 minutes. With RingMeFor Pro, you can also add RingMeFor's Ring Alarm action to a Shortcuts automation of your own. iOS's own Emergency Bypass is another option for a contact: in Contacts, open the person, tap Edit, then Ringtone or Text Tone, and turn it on. The guide Make your iPhone ring for one app, even on Silent compares the ways."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it need an internet connection? What about abroad or with a VPN?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "RingMeFor itself doesn't use the internet, so roaming or a VPN doesn't change what it does. The apps you watch need a connection to get their notifications, and buying or restoring Pro needs the App Store. Rules with times follow your iPhone's clock, so they move with your time zone."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is RingMeFor in my language?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Its screens are in English. Your rules work in any language: capital letters and accents don't matter, and words in Chinese, Japanese and Thai match inside sentences."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Accessibility",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "RingMeFor's alarms are iOS alarms, with Stop and Snooze, and they also show on a paired Apple Watch. Its screens follow Dark Mode and your text size; at the largest sizes, rows stack so nothing is cut short. If something in RingMeFor is hard to use with VoiceOver, larger text or another accessibility setting, please email me: it helps me fix it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it use much battery?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It's made to use little. RingMeFor doesn't run in the background on its own and uses no network. iOS starts it for a moment for each notification from the apps in the RingMeFor shortcut, including apps you haven't added in RingMeFor, so remove apps you don't use from the shortcut. Settings → Battery shows how much it uses on your iPhone."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work in Low Power Mode?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It should: Low Power Mode doesn't turn off notifications or alarms, though some apps check for new messages less often in it, and RingMeFor can only ring once the notification arrives. It hasn't been tested on every iPhone, so turn on Low Power Mode and run Settings → Test with the Phone Locked to check yours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it ring during Sleep or another Focus?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The alarm itself rings even with Silent mode or any Focus on. It isn't confirmed yet whether iOS runs the RingMeFor shortcut for a notification that your Focus silences. To be safe, allow the apps you rely on in each Focus you use, such as Sleep (Settings → Focus), and keep them out of Settings → Notifications → Scheduled Summary. That also lets their other notifications through in that Focus. For the nightly check, allow RingMeFor too."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "My iPhone restarted. Do I need to do anything?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Unlock it once. After a restart, iOS keeps RingMeFor's data locked until you first unlock your iPhone, so nothing rings until then. For the first few minutes after that, while iOS finishes starting up, it may pass notifications to RingMeFor late, so the first alarm can come a few minutes after the message. iPhones restart for automatic iOS updates, when the battery runs out, and after about 72 hours without being unlocked. If you rely on RingMeFor overnight, turn off automatic iOS updates (Settings → General → Software Update → Automatic Updates), or unlock your iPhone after an update."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "It rang long after the message arrived.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A notification can reach RingMeFor late: an app may deliver it only when your iPhone is back online, and for a few minutes after a restart iOS may pass notifications on late. If a late alarm is no use to you, set Settings → Skip if late by to 5, 10 or 30 minutes: a notification that reaches RingMeFor later than that after it was sent stays quiet, and History says how late it was. Time Sensitive notifications are never skipped for being late."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "It stopped working after an iOS update.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Unlock your iPhone once, then run Settings → Test with the Phone Locked. If no alarm rings, the screen lists what to check: your apps in the shortcut, the automation switch (open the shortcut, tap Edit, then the round arrow next to +) and Allow Running When Locked. If it still doesn't work, add the shortcut again: tap your app on RingMeFor's Home screen, then Set Up the Connection Again, I don't have the RingMeFor shortcut and Add the RingMeFor shortcut, and add your apps to it if they aren't listed. Then delete the old copy in Shortcuts. To hear about it sooner next time, turn on the nightly check on the same test screen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the alarm show my messages on the Lock Screen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only if you turn on Settings → Show the message. Without it, for chat and email apps, the alarm shows the app and who the message is from, such as “Discord · Chester”. For reminders, calendar, alerts, trading, payments and cameras, it shows the app and the rule's name, such as “Reminders · Due reminders”. With it, the alarm adds the first line: “Discord · Chester: Are you up?”. Alarms show on the Lock Screen, in StandBy and on a paired Apple Watch even if you hide notification previews, so leave Show the message off if others can see your iPhone."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work with Apple Watch or CarPlay?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If your iPhone is paired with an Apple Watch, the alarm also shows on the watch, with Stop and Snooze. It isn't confirmed yet whether Stop on the watch also ends Ring again's repeats; if a “Still:” alarm rings afterwards, stop it on your iPhone. RingMeFor has no CarPlay app of its own, and how its alarms show in CarPlay hasn't been tested."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does RingMeFor send me a notification every night?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That's the nightly check, if you turned it on. At 9:00 PM, or the time you chose, RingMeFor sends itself a notification without a sound, and the RingMeFor shortcut passes it back. If it doesn't come back within 5 minutes, you get a warning, so you find out before you rely on it. To stop it, turn the nightly check off on the Test with the Phone Locked screen. Don't turn off RingMeFor's notifications instead: the check needs them to warn you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I pause it, for example for the weekend?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tap Off on the Home screen, or say “Turn off RingMeFor”, and turn it back on when you're ready. To pause one app, tap it, then Pause, for a few minutes or hours, until 8 AM, or until a date and time you pick, or turn off its switch on the Home screen. To pause one rule, touch and hold it. With RingMeFor Pro, a rule can ring only on a schedule, such as weekdays."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Siri says it can't find RingMeFor.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Say the name as three words, “Ring Me For”: for example, “Turn on Ring Me For”. If Siri still doesn't find it, open RingMeFor once, then try again. The buttons on RingMeFor's Home screen always work."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does a ready-made app ring for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each ready-made app comes with a first rule, and most ring only for certain words, so an everyday “hi” doesn't ring. For example, Discord rings for “urgent”, “emergency”, “@everyone”, “@here” and “wake up”; most email apps for “urgent”, “asap” and “emergency”; camera apps for people, the doorbell and smoke, but not motion; and payment apps for money you receive, such as “paid you”. Messages rings for “urgent”, “emergency” and “call me”, and Phone when the same caller calls twice within 5 minutes. Reminders and Calendar ring for every reminder and event. To change what rings, tap the app, then its rule. Why Didn't It Ring? on the app's page checks a message you type."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Two messages arrived, but only one alarm rang.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "While an alarm for an app is ringing or counting down, more notifications from that app don't add a second alarm; once you stop it, the next one rings. A group's rule also rings one alarm at a time across the group's apps, so the same message in two of them rings once. A rule's Quiet time holds it back for a while after it rings, and Only when it comes again waits for more matches. And iOS sometimes doesn't run the shortcut, especially when several notifications arrive within seconds. History shows which notifications reached RingMeFor and what it did with each (tap •••, then Show Every Notification)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "It rang for the wrong message.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "History shows which rule rang and the word or person that matched. Open that rule and add a word under Never ring if it mentions, check that Match whole words only is on under Advanced matching, or switch Ring for from Every notification to Only certain words or people. If a group's rule rang, History names the group: open it from the Home screen. Why Didn't It Ring? on the app's page checks a message you type."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do I get so many alarms?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every matching notification rings, so a rule set to Every notification rings for every message from that app. Open the rule and choose Only certain words or people, set Quiet time under After it rings, or turn on Only when it comes again under Repeats. For a break, tap Off on the Home screen, or pause the app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "A person rule didn't ring.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A person counts when their name is the notification's sender or title, or starts a line of the message, like “Chester: are you up?” in a group chat. A message that only mentions the name doesn't count. Capital letters and accents don't matter. Why Didn't It Ring? on the app's page checks a message you type, with the person's name under From."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does Allow Running When Locked do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It lets the RingMeFor shortcut run while your iPhone is locked, which is when you need the alarm most. Without it, nothing rings while your iPhone is locked. It applies only to this shortcut, which does one thing: pass each notification to RingMeFor. The shared shortcut comes with it on. To check: in Shortcuts, open the RingMeFor shortcut, tap Edit, then ⓘ at the bottom, then Privacy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Check Notification shows as unavailable in the shortcut.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open RingMeFor once, then restart your iPhone: on some iPhones with iOS 27, apps' actions have gone missing from Shortcuts for a while. If it still shows, try again the next day, and email me if it doesn't clear."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I added the shortcut twice.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep one: with two copies, each notification reaches RingMeFor twice, and Home shows a note about it. This can happen when you add the link again after reinstalling RingMeFor, even if Shortcuts offers to replace the old one. In Shortcuts, touch and hold the RingMeFor shortcut you don't need in All Shortcuts, tap Delete, and make sure the one you keep is named RingMeFor, lists your apps and has its automation on. After reinstalling RingMeFor, you don't need to add the shortcut again: the one you have keeps working."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nothing happens when I tap Add the RingMeFor shortcut or Open the RingMeFor shortcut.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both open Apple's Shortcuts app, so check that it's installed; if you deleted it, get Shortcuts again from the App Store. Open the RingMeFor shortcut finds the shortcut by its name: if you renamed it, open Shortcuts, tap Library and open it from there, or rename it back to RingMeFor."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I got a new iPhone, restored a backup or reinstalled RingMeFor.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If you restored a backup, your apps, rules and History come back. Otherwise, with Sync with iCloud on, your apps, groups, rules and settings come back from iCloud, and Import Apps and Rules opens a file you exported; History starts again. Pro comes back with your Apple Account; if it doesn't, tap Settings → Restore Purchases. On a new or restored iPhone, the RingMeFor automation may arrive switched off. Open the RingMeFor shortcut, tap Edit, then the round arrow next to +, and switch on Automation; check Allow Running When Locked (open the shortcut, tap ⓘ, then Privacy), then run Settings → Test with the Phone Locked. If you add the shortcut again, delete the old copy, or each notification is checked twice."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "An app I didn't add appeared in RingMeFor.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The RingMeFor shortcut passed a notification from an app RingMeFor doesn't know, so RingMeFor added it by name, with no rules. It doesn't ring, and none of its messages are kept until you add a rule to it or turn it on. This happens when you add an app to the shortcut yourself, or when iOS reports an app under another name, such as another app from the same company or the app's name in your iPhone's language. If you don't want it, open it and tap the Remove button at the bottom of its page: RingMeFor won't add it again."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "History shows “Unknown app”.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The shortcut passed a notification without saying which app it came from, or with something that looks like a message instead of an app's name. History shows the first 40 characters of what arrived as the app's name, so you can fix the shortcut; the message isn't kept. In a shortcut you made yourself, set the Check Notification action's App to the notification's App; the ready-made RingMeFor shortcut already does this."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "History shows a notification I never got.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "RingMeFor can't tell where a notification really came from: any shortcut in your Shortcuts library can pass it any text as if it were a notification. Check Shortcuts → Library for shortcuts you don't recognize, and only add shortcuts you trust."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does RingMeFor read my messages?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It sees only the notifications the RingMeFor shortcut passes it, from the apps listed in the shortcut, and only on your iPhone. It checks the ones from apps you added in RingMeFor against your rules, and History keeps up to 140 characters of each. Notifications from ready-made apps you haven't added are ignored and not kept, and an app RingMeFor added by itself keeps none of its messages until you give it a rule or turn it on. To keep an app's notifications from reaching RingMeFor at all, remove it from the shortcut's apps. Sync with iCloud carries your apps, rules and settings, never notifications or History, and only through your own iCloud. The developer never receives any of it: see the privacy policy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does the free version ring for only one app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One app with one rule, with no time limit, is enough to check that the whole chain rings on your iPhone before you pay. RingMeFor Pro, a one-time purchase, rings for all your apps and adds unlimited rules, schedules, Ring again, sounds and their volume, groups, a longer History and the Ring Alarm action (see RingMeFor Pro). Either way you can add as many apps as you like; in the free version the others show Needs Pro to ring."
+   }
+  }
+ ]
+}
+</script><!-- /config:faq -->
 <script>
 // The theme picked on this site (theme.js), applied before the page draws.
 (function () {
@@ -208,7 +480,7 @@
 <details class="slab-q" id="ios-26"><summary>I'm on iOS 26.</summary><div class="answer"><p>RingMeFor needs iOS 27 or later, because the Shortcuts automation it relies on, “When I receive a notification from…”, came with iOS 27. To update, open <strong>Settings → General → Software Update</strong>.</p></div></details>
 <details class="slab-q" id="keep-open"><summary>Do I need to keep RingMeFor open?</summary><div class="answer"><p>No. When a notification arrives from one of the RingMeFor shortcut's apps, iOS runs the shortcut, which starts RingMeFor for a moment to check it.</p></div></details>
 <details class="slab-q" id="second-device"><summary>Can I use it on an iPad, or on more than one iPhone?</summary><div class="answer"><p>RingMeFor is made for iPhone. It may install on an iPad, but it isn't made or tested for one. On a second iPhone, <strong>Sync with iCloud</strong> (Settings → Your Data) brings your apps, groups, rules and alarm settings over and keeps them the same on both. Each iPhone still needs the RingMeFor shortcut and its automation: if you use iCloud for Shortcuts, the shortcut may already be there with its automation switched off, so turn it on (open the shortcut, tap <strong>Edit</strong>, then the round arrow next to <strong>+</strong>) and check Allow Running When Locked. History stays on each iPhone. Pro works on every iPhone signed in with the Apple Account you bought it with.</p></div></details>
-<details class="slab-q" id="calls-texts"><summary>Can it ring for calls, texts or iMessages?</summary><div class="answer"><p>Yes, for texts, iMessages and missed calls: Messages and Phone are among RingMeFor's ready-made apps. Add them in RingMeFor and to the RingMeFor shortcut like any other app. Phone's first rule rings when the same caller calls twice within 5 minutes. With RingMeFor Pro, you can also add RingMeFor's <strong>Ring Alarm</strong> action to a Shortcuts automation of your own.</p><p>iOS's own Emergency Bypass is another option for a contact: in <strong>Contacts</strong>, open the person, tap <strong>Edit</strong>, then <strong>Ringtone</strong> or <strong>Text Tone</strong>, and turn it on.</p></div></details>
+<details class="slab-q" id="calls-texts"><summary>Can it ring for calls, texts or iMessages?</summary><div class="answer"><p>Yes, for texts, iMessages and missed calls: Messages and Phone are among RingMeFor's ready-made apps. Add them in RingMeFor and to the RingMeFor shortcut like any other app. Phone's first rule rings when the same caller calls twice within 5 minutes. With RingMeFor Pro, you can also add RingMeFor's <strong>Ring Alarm</strong> action to a Shortcuts automation of your own.</p><p>iOS's own Emergency Bypass is another option for a contact: in <strong>Contacts</strong>, open the person, tap <strong>Edit</strong>, then <strong>Ringtone</strong> or <strong>Text Tone</strong>, and turn it on. The guide <a href="guides/ring-for-one-app-on-silent.html">Make your iPhone ring for one app, even on Silent</a> compares the ways.</p></div></details>
 <details class="slab-q" id="internet"><summary>Does it need an internet connection? What about abroad or with a VPN?</summary><div class="answer"><p>RingMeFor itself doesn't use the internet, so roaming or a VPN doesn't change what it does. The apps you watch need a connection to get their notifications, and buying or restoring Pro needs the App Store. Rules with times follow your iPhone's clock, so they move with your time zone.</p></div></details>
 <details class="slab-q" id="language"><summary>Is RingMeFor in my language?</summary><div class="answer"><p>Its screens are in English. Your rules work in any language: capital letters and accents don't matter, and words in Chinese, Japanese and Thai match inside sentences.</p></div></details>
 <details class="slab-q" id="accessibility"><summary>Accessibility</summary><div class="answer"><p>RingMeFor's alarms are iOS alarms, with Stop and Snooze, and they also show on a paired Apple Watch. Its screens follow Dark Mode and your text size; at the largest sizes, rows stack so nothing is cut short. If something in RingMeFor is hard to use with VoiceOver, larger text or another accessibility setting, please <a href="#contact">email me</a>: it helps me fix it.</p></div></details>
@@ -276,6 +548,7 @@
   <div class="wrap">
     <nav aria-label="More">
       <a href="help.html">Help</a>
+      <a href="guides/">Guides</a>
       <a href="privacy.html">Privacy policy</a>
       <a href="press.html">Press</a>
       <a href="mailto:lancemikaelo.enriquez@gmail.com">lancemikaelo.enriquez@gmail.com</a>

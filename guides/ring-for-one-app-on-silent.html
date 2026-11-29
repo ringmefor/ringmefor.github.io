@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your iPhone ring for one app, even on Silent · RingMeFor</title>
+<meta name="description" content="On Silent, iPhone mutes every app, even ones a Focus allows. The ways to make one app ring anyway: Emergency Bypass, Critical Alerts, Shortcuts and RingMeFor.">
+<!-- config:urls --><link rel="canonical" href="https://ringmefor.github.io/guides/ring-for-one-app-on-silent.html"><meta property="og:url" content="https://ringmefor.github.io/guides/ring-for-one-app-on-silent.html"><meta property="og:site_name" content="RingMeFor"><meta property="og:image" content="https://ringmefor.github.io/images/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ring me for what I name. Two notifications stayed quiet, and an alarm on the Lock Screen at 6:48 rings for Slack, #sre: Database unreachable."><!-- /config:urls -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Make your iPhone ring for one app, even on Silent">
+<meta property="og:description" content="Silent mode mutes every app, even ones a Focus allows. Here are the ways to make one app ring anyway, free ones first.">
+<meta property="article:published_time" content="2026-11-29">
+<meta name="twitter:card" content="summary_large_image">
+<!-- config:smart-banner --><meta name="apple-itunes-app" content="app-id=6828677351"><!-- /config:smart-banner -->
+<meta name="theme-color" content="#f2f2f7">
+<link rel="icon" href="../images/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../images/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="preload" href="../fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=2b61d2b0">
+<!-- config:guide --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ringmefor.github.io/guides/ring-for-one-app-on-silent.html#article",
+   "headline": "How to make your iPhone ring for one app, even on Silent",
+   "description": "On Silent, iPhone mutes every app, even ones a Focus allows. The ways to make one app ring anyway: Emergency Bypass, Critical Alerts, Shortcuts and RingMeFor.",
+   "url": "https://ringmefor.github.io/guides/ring-for-one-app-on-silent.html",
+   "mainEntityOfPage": "https://ringmefor.github.io/guides/ring-for-one-app-on-silent.html",
+   "image": "https://ringmefor.github.io/images/og.png",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ringmefor.github.io/#developer",
+    "name": "Lance Mikaelo Enriquez",
+    "url": "https://ringmefor.github.io/press.html"
+   },
+   "publisher": {
+    "@type": "Person",
+    "@id": "https://ringmefor.github.io/#developer",
+    "name": "Lance Mikaelo Enriquez",
+    "url": "https://ringmefor.github.io/press.html"
+   },
+   "isPartOf": {
+    "@id": "https://ringmefor.github.io/#website"
+   },
+   "mentions": {
+    "@id": "https://ringmefor.github.io/#app"
+   },
+   "datePublished": "2026-11-29",
+   "dateModified": "2026-11-29"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ringmefor.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://ringmefor.github.io/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to make your iPhone ring for one app, even on Silent",
+     "item": "https://ringmefor.github.io/guides/ring-for-one-app-on-silent.html"
+    }
+   ]
+  }
+ ]
+}
+</script><!-- /config:guide -->
+<script>
+// The theme picked on this site (theme.js), applied before the page draws.
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  try {
+    var theme = localStorage.getItem("ringmefor-theme");
+    if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+  } catch (error) {}
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="wordmark" href="../">RingMeFor</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      <a href="../#how-it-works">How it works</a>
+      <a href="../#setup">Setup</a>
+      <a href="../#price">Price</a>
+      <a href="../rulebook.html">Rulebook</a>
+      <a href="../help.html">Help</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="icon-moon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="icon-sun" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  </header>
+
+  <main class="page-main article">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../">Home</a></li><li><a href="./">Guides</a></li></ol></nav>
+    <h1 class="article-title">How to make your iPhone ring for one app, even on Silent</h1>
+    <p class="article-meta">By <a href="../press.html">Lance Mikaelo Enriquez</a>, who makes RingMeFor. Updated <time datetime="2026-11-29">November 29, 2026</time>, for iOS 27.</p>
+    <p class="lead">On Silent, an iPhone mutes the sound of every app's notifications, including the apps a Focus lets through. What still sounds: Clock alarms and timers, Critical Alerts from apps Apple allows to send them, and calls and texts from a contact with Emergency Bypass on. So to make one app ring, its notification has to set off an alarm. On iOS 27, Shortcuts can do that as each notification comes in, and RingMeFor uses it to ring an alarm for only the messages you name.</p>
+
+    <section class="article-part" aria-labelledby="why-silent">
+      <h2 id="why-silent">Why doesn't an app I allowed in a Focus ring on Silent?</h2>
+      <p>A Focus and Silent mode do different jobs. A Focus decides which notifications reach you: the apps and people you allow come through, and the others wait. Silent mode decides whether anything makes a sound, and it mutes every app's notifications, allowed ones included.</p>
+      <p>Time Sensitive notifications work the same way. They come through a Focus right away, but on Silent they arrive without a sound.</p>
+      <p>Turning Silent mode off doesn't help with one app either. Then every app makes its sound, and a notification sound plays once and stops, which is easy to sleep through.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="emergency-bypass">
+      <h2 id="emergency-bypass">Can Emergency Bypass make one app ring?</h2>
+      <p>Only for calls and texts. Emergency Bypass is a setting on a contact's ringtone and text tone, so it covers that person's calls in Phone and messages in Messages. It doesn't cover WhatsApp, Slack or any other app.</p>
+      <ol class="steps">
+        <li><span>Open <strong>Contacts</strong> and tap the person, then <strong>Edit</strong>.</span></li>
+        <li><span>Tap <strong>Ringtone</strong> and turn on <strong>Emergency Bypass</strong>, then tap <strong>Done</strong>.</span></li>
+        <li><span>For their texts, tap <strong>Text Tone</strong> and turn it on there too.</span></li>
+      </ol>
+      <p>Their calls and texts then sound even with Silent mode or a Focus on. It's free and built in, so if the person can call or text you when it can't wait, start here.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="critical-alerts">
+      <h2 id="critical-alerts">Which apps can ring through Silent on their own?</h2>
+      <p>Apps that send Critical Alerts. Apple lets only some apps send them, such as apps for health, home security and public safety, and they sound even with Silent mode or a Focus on. If one of your apps has them, keep them on: <strong>Settings → Notifications</strong>, tap the app, then <strong>Critical Alerts</strong>.</p>
+      <p>You can't add Critical Alerts to an app that doesn't offer them, and most chat and email apps send ordinary notifications.</p>
+    </section>
+
+
+    <section class="article-part" aria-labelledby="ringmefor">
+      <h2 id="ringmefor">How does RingMeFor make one app ring?</h2>
+      <p>RingMeFor is the app I make for this. It uses the same Shortcuts notification automation, set up once for all your apps. Each notification is checked on your iPhone against your rules: the apps, the people and the words you name. A match rings an iOS alarm, like the Clock app's, with Stop and Snooze on the Lock Screen, even with Silent mode or a Focus on. Everything else stays quiet.</p>
+      <ul class="rule-said">
+        <li>Ring me for Slack when it says “outage”, “P1” or “unreachable”.</li>
+        <li>Ring me for Microsoft Teams when it's from Mark.</li>
+        <li>Ring me for WhatsApp when it's from Naomi.</li>
+      </ul>
+      <p>Setup takes a couple of minutes: add the RingMeFor shortcut, add your apps to it and turn on its automation. RingMeFor shows each step. It needs iOS 27. It's free for one app with one rule; RingMeFor Pro is US$4.99, paid once, for every app, schedules, groups and sounds.</p>
+      <p><a data-config="store-link" href="https://apps.apple.com/us/app/ringmefor-notification-alarm/id6828677351">Get RingMeFor on the App Store</a>, see <a href="../#setup">how it connects</a>, or start from a rule in the <a href="../rulebook.html">Rulebook</a>.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="compare">
+      <h2 id="compare">Which way should I use?</h2>
+      <p>Use the free, built-in ways where they fit, and an alarm where they don't.</p>
+      <table class="policy-table">
+        <caption class="sr-only">Ways to make an iPhone ring for one app's notifications</caption>
+        <thead><tr><th scope="col">Way</th><th scope="col">Works for</th><th scope="col">Rings on Silent?</th><th scope="col">Cost</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Emergency Bypass</th><td data-label="Works for">Calls and texts from one contact</td><td data-label="Rings on Silent?">Yes</td><td data-label="Cost">Free, built in</td></tr>
+          <tr><th scope="row">Allowing the app in a Focus</th><td data-label="Works for">Any app</td><td data-label="Rings on Silent?">No: it arrives without a sound</td><td data-label="Cost">Free, built in</td></tr>
+          <tr><th scope="row">Time Sensitive notifications</th><td data-label="Works for">Apps that send them</td><td data-label="Rings on Silent?">No</td><td data-label="Cost">Free, built in</td></tr>
+          <tr><th scope="row">Critical Alerts</th><td data-label="Works for">Apps Apple allows to send them</td><td data-label="Rings on Silent?">Yes</td><td data-label="Cost">Free, if the app has them</td></tr>
+          <tr><th scope="row">RingMeFor</th><td data-label="Works for">Any app, on iOS 27, by app, person and word</td><td data-label="Rings on Silent?">Yes, an iOS alarm</td><td data-label="Cost">Free for one app; Pro US$4.99 once</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="article-part" aria-labelledby="limits">
+      <h2 id="limits">What can stop it from ringing?</h2>
+      <ul class="plain-list">
+        <li>Every way that starts from a notification needs the notification to arrive. If the app doesn't send one, or your iPhone is offline, nothing rings.</li>
+        <li>With a Focus on, allow the apps you rely on in it, and keep them out of Scheduled Summary, so their notifications aren't held back.</li>
+        <li>After your iPhone restarts, RingMeFor rings nothing until you unlock it once.</li>
+        <li>RingMeFor is a backup for the messages you care about, not an emergency, medical or safety alarm. If an app offers Critical Alerts, keep them on.</li>
+      </ul>
+      <p>More in <a href="../help.html#not-ringing">It didn't ring</a>, on the help page.</p>
+    </section>
+
+    <div class="article-about">
+      <p>Lance Mikaelo Enriquez makes RingMeFor. RingMeFor is his app, so weigh what this guide says about it with that in mind.</p>
+      <p>iOS changes. If a step here no longer matches your iPhone, write to <a href="mailto:lancemikaelo.enriquez@gmail.com?subject=Guide%20correction">lancemikaelo.enriquez@gmail.com</a>.</p>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="More">
+      <a href="../help.html">Help</a>
+      <a href="./">Guides</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../press.html">Press</a>
+      <a href="mailto:lancemikaelo.enriquez@gmail.com">lancemikaelo.enriquez@gmail.com</a>
+    </nav>
+    <fieldset class="appearance">
+      <legend>Appearance</legend>
+      <div class="segment">
+        <label><input type="radio" name="appearance" value="system"><span>System</span></label>
+        <label><input type="radio" name="appearance" value="light"><span>Light</span></label>
+        <label><input type="radio" name="appearance" value="dark"><span>Dark</span></label>
+      </div>
+    </fieldset>
+    <p>© 2026 Lance Mikaelo Enriquez</p>
+    <p>This site sets no cookies and loads nothing from other servers. Light or Dark, once picked, is kept in this browser only.</p>
+    <p>Apple, iPhone, Apple Watch and Dynamic Island are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. Other apps named on this site belong to their owners. RingMeFor isn't affiliated with them.</p>
+  </div>
+</footer>
+<script src="../scroll.js?v=4484f1fb" defer></script>
+<script src="../theme.js?v=ffcca006" defer></script>
+</body>
+</html>

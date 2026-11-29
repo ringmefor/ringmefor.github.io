@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone alarm for Slack, Teams or email alerts on call · RingMeFor</title>
+<meta name="description" content="On call without a paging tool? Make Slack, Teams or email alerts ring an alarm on your iPhone, even on Silent, and know when a paging tool is the better choice.">
+<!-- config:urls --><link rel="canonical" href="https://ringmefor.github.io/guides/on-call-alarm-slack-teams-email.html"><meta property="og:url" content="https://ringmefor.github.io/guides/on-call-alarm-slack-teams-email.html"><meta property="og:site_name" content="RingMeFor"><meta property="og:image" content="https://ringmefor.github.io/images/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ring me for what I name. Two notifications stayed quiet, and an alarm on the Lock Screen at 6:48 rings for Slack, #sre: Database unreachable."><!-- /config:urls -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="iPhone alarm for Slack, Teams or email alerts on call">
+<meta property="og:description" content="On call without a paging tool? Make the alerts you already get ring an alarm on your iPhone, even on Silent.">
+<meta property="article:published_time" content="2026-11-29">
+<meta name="twitter:card" content="summary_large_image">
+<!-- config:smart-banner --><meta name="apple-itunes-app" content="app-id=6828677351"><!-- /config:smart-banner -->
+<meta name="theme-color" content="#f2f2f7">
+<link rel="icon" href="../images/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../images/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="preload" href="../fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=2b61d2b0">
+<!-- config:guide --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ringmefor.github.io/guides/on-call-alarm-slack-teams-email.html#article",
+   "headline": "An iPhone alarm for Slack, Teams or email alerts when you're on call",
+   "description": "On call without a paging tool? Make Slack, Teams or email alerts ring an alarm on your iPhone, even on Silent, and know when a paging tool is the better choice.",
+   "url": "https://ringmefor.github.io/guides/on-call-alarm-slack-teams-email.html",
+   "mainEntityOfPage": "https://ringmefor.github.io/guides/on-call-alarm-slack-teams-email.html",
+   "image": "https://ringmefor.github.io/images/og.png",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ringmefor.github.io/#developer",
+    "name": "Lance Mikaelo Enriquez",
+    "url": "https://ringmefor.github.io/press.html"
+   },
+   "publisher": {
+    "@type": "Person",
+    "@id": "https://ringmefor.github.io/#developer",
+    "name": "Lance Mikaelo Enriquez",
+    "url": "https://ringmefor.github.io/press.html"
+   },
+   "isPartOf": {
+    "@id": "https://ringmefor.github.io/#website"
+   },
+   "mentions": {
+    "@id": "https://ringmefor.github.io/#app"
+   },
+   "datePublished": "2026-11-29",
+   "dateModified": "2026-11-29"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ringmefor.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://ringmefor.github.io/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "An iPhone alarm for Slack, Teams or email alerts when you're on call",
+     "item": "https://ringmefor.github.io/guides/on-call-alarm-slack-teams-email.html"
+    }
+   ]
+  }
+ ]
+}
+</script><!-- /config:guide -->
+<script>
+// The theme picked on this site (theme.js), applied before the page draws.
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  try {
+    var theme = localStorage.getItem("ringmefor-theme");
+    if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+  } catch (error) {}
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="wordmark" href="../">RingMeFor</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      <a href="../#how-it-works">How it works</a>
+      <a href="../#setup">Setup</a>
+      <a href="../#price">Price</a>
+      <a href="../rulebook.html">Rulebook</a>
+      <a href="../help.html">Help</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="icon-moon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="icon-sun" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  </header>
+
+  <main class="page-main article">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../">Home</a></li><li><a href="./">Guides</a></li></ol></nav>
+    <h1 class="article-title">An iPhone alarm for Slack, Teams or email alerts when you're on call</h1>
+    <p class="article-meta">By <a href="../press.html">Lance Mikaelo Enriquez</a>, who makes RingMeFor. Updated <time datetime="2026-11-29">November 29, 2026</time>, for iOS 27.</p>
+    <p class="lead">If your team has a paging tool, use it: it tells the next person when you don't answer, and its app can usually sound through Silent mode. Without one, you can make the alerts you already get ring. Send them to one Slack or Teams channel or one mailbox, have that app notify you for every message there, and use RingMeFor to ring an alarm for the words that mean trouble, such as “outage” or “@here”, even with Silent mode or a Focus on.</p>
+
+    <section class="article-part" aria-labelledby="paging-tool">
+      <h2 id="paging-tool">When is a paging tool the better choice?</h2>
+      <p>Choose a paging tool when:</p>
+      <ul class="plain-list">
+        <li>someone else has to be told when you don't answer</li>
+        <li>the team keeps an on-call rota, with handovers</li>
+        <li>you need a record of who saw which alert, and when</li>
+        <li>an alert has to reach you by phone call or SMS as well as in an app</li>
+      </ul>
+      <p>RingMeFor rings one iPhone, yours. It doesn't escalate, and it doesn't tell anyone you've seen the alert. It suits a solo admin or a small team with no paging tool, a side project, or a second alarm next to one.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="one-place">
+      <h2 id="one-place">How do I get alerts into one place?</h2>
+      <p>Most monitoring and uptime tools can post to a Slack or Teams channel or send an email. Send yours to one channel, such as #alerts, or one mailbox, so one rule covers them all. Keep that channel for alerts only.</p>
+      <p>Then make sure your iPhone gets a notification for every message there: in Slack or Teams, set that channel's notifications to every new message; for email, keep notifications on for that mailbox. RingMeFor can only hear notifications your iPhone shows.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="words">
+      <h2 id="words">Which words should ring?</h2>
+      <p>Pick words that only show up when something is wrong, and put the words that mean it's over under <strong>Never ring if it mentions</strong>:</p>
+      <ul class="plain-list">
+        <li><strong>Ring for:</strong> “outage”, “is down”, “unreachable”, “P1”, “sev1”, “@here”, “@channel”, “FIRING”.</li>
+        <li><strong>Never ring if it mentions:</strong> “resolved”, “test”.</li>
+      </ul>
+      <p>Capital letters, plurals and hyphens don't matter, so “sev1” also matches “SEV-1”. <strong>Match whole words only</strong> starts on, so “is down” doesn't ring for “Download is done”. To see how your rule answers a real alert, type it under <strong>Check a message</strong> in <strong>Why Didn't It Ring?</strong>, such as “[FIRING:1] HighErrorRate api-gateway”.</p>
+      <ul class="rule-said">
+        <li>Ring me for Slack when it says “outage”, “P1” or “unreachable”.</li>
+        <li>Ring me for Gmail when it says “FIRING”.</li>
+        <li>Ring me for Slack when it says “@here” or “@channel”, every day from 11 PM to 7 AM, until I stop it.&nbsp;<span class="mark">Pro</span></li>
+      </ul>
+      <p>The last one is in the Rulebook, under <a href="../rulebook.html#outages">Outages at night</a>, with a field to try your own message.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="noise">
+      <h2 id="noise">How do I stop one noisy alert from ringing all night?</h2>
+      <ul class="plain-list">
+        <li><strong>Quiet time</strong> keeps the rule from ringing again for 1, 5, 15 or 30 minutes after it rings.</li>
+        <li><strong>Only when it comes again</strong> rings only when the rule matches 2 to 10 times within the time you choose, so one blip stays quiet.</li>
+        <li>While an alarm for an app is ringing, more alerts from that app don't add a second alarm.</li>
+        <li>With RingMeFor Pro, a group's rule covers Slack and Teams together, and the same outage posted in both rings once.</li>
+      </ul>
+    </section>
+
+    <section class="article-part" aria-labelledby="wake">
+      <h2 id="wake">How do I make sure it wakes me?</h2>
+      <ul class="plain-list">
+        <li><strong>Ring again</strong> (Pro) rings up to 3 more times, every 1, 2 or 5 minutes, until you stop it.</li>
+        <li><strong>A schedule</strong> (Pro) keeps a rule to your on-call hours, such as weeknights from 23:00 to 07:00. On weeks you're not on call, tap <strong>Off</strong> on RingMeFor's Home screen, or pause the app.</li>
+        <li><strong>A louder sound</strong> (Pro): 14 alarm sounds, your own, and a Volume bar for each rule. Check the alarm volume in <strong>Settings → Sounds &amp; Haptics</strong> too.</li>
+        <li>The alarm also shows on a paired Apple Watch, with Stop and Snooze.</li>
+      </ul>
+    </section>
+
+    <section class="article-part" aria-labelledby="test">
+      <h2 id="test">How do I test it before my shift?</h2>
+      <ol class="steps">
+        <li><span>In RingMeFor, tap <strong>Settings → Test with the Phone Locked</strong>, then lock your iPhone. A test alarm rings within about 20 seconds.</span></li>
+        <li><span>Ask a teammate, say Donnie, to post a sample alert in the channel, with no “test” in it, while your iPhone is locked and on Silent.</span></li>
+        <li><span>Check <strong>History</strong>: it shows what rang, the rule and the word that matched.</span></li>
+      </ol>
+    </section>
+
+    <section class="article-part" aria-labelledby="limits">
+      <h2 id="limits">What can't it promise?</h2>
+      <p>RingMeFor depends on the alert reaching your iPhone as a notification and on iOS running the shortcut, and iOS can skip a run when several notifications arrive within seconds. A busy channel makes that likelier, which is another reason to keep one for alerts only. After a restart, nothing rings until you unlock your iPhone once. Use it as a backup and an alarm clock for alerts, not as the only way your systems reach someone.</p>
+      <p><a data-config="store-link" href="https://apps.apple.com/us/app/ringmefor-notification-alarm/id6828677351">Get RingMeFor on the App Store</a>. It needs iOS 27, and it's free for one app with one rule.</p>
+    </section>
+
+    <div class="article-about">
+      <p>Lance Mikaelo Enriquez makes RingMeFor. RingMeFor is his app, so weigh what this guide says about it with that in mind.</p>
+      <p>iOS changes. If a step here no longer matches your iPhone, write to <a href="mailto:lancemikaelo.enriquez@gmail.com?subject=Guide%20correction">lancemikaelo.enriquez@gmail.com</a>.</p>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="More">
+      <a href="../help.html">Help</a>
+      <a href="./">Guides</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../press.html">Press</a>
+      <a href="mailto:lancemikaelo.enriquez@gmail.com">lancemikaelo.enriquez@gmail.com</a>
+    </nav>
+    <fieldset class="appearance">
+      <legend>Appearance</legend>
+      <div class="segment">
+        <label><input type="radio" name="appearance" value="system"><span>System</span></label>
+        <label><input type="radio" name="appearance" value="light"><span>Light</span></label>
+        <label><input type="radio" name="appearance" value="dark"><span>Dark</span></label>
+      </div>
+    </fieldset>
+    <p>© 2026 Lance Mikaelo Enriquez</p>
+    <p>This site sets no cookies and loads nothing from other servers. Light or Dark, once picked, is kept in this browser only.</p>
+    <p>Apple, iPhone, Apple Watch and Dynamic Island are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. Other apps named on this site belong to their owners. RingMeFor isn't affiliated with them.</p>
+  </div>
+</footer>
+<script src="../scroll.js?v=4484f1fb" defer></script>
+<script src="../theme.js?v=ffcca006" defer></script>
+</body>
+</html>

@@ -984,8 +984,8 @@ time, .tabular { font-variant-numeric: tabular-nums; }
 
 /* ---------- Help and privacy: quiet pages, nothing rings here ---------- */
 
-.help strong, .policy strong { font-weight: 500; }
-.help h2, .policy-text h2 {
+.help strong, .policy strong, .article strong { font-weight: 500; }
+.help h2, .policy-text h2, .article h2 {
   font-size: clamp(30px, 3.4vw, 44px);
   font-weight: 400;
   line-height: 1.1;
@@ -1078,6 +1078,43 @@ ol.fix li::before { content: counter(fix); color: var(--muted); font-variant-num
 
 .help-shot { margin: 16px 0 6px; max-width: 440px; }
 .help-shot img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px var(--hairline); }
+
+/* ---------- Guides: quiet pages that each answer one question ---------- */
+/* The answer comes first, in the lead's size; then a part for each question, set like Help. A
+   rule written out as a sentence is set like the Rulebook's, smaller; RingMeFor's own part sits
+   on a slab, the way a notification does. */
+
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: var(--t-ui); color: var(--muted); }
+.crumbs a { color: var(--ink); }
+.crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--muted); }
+.article-title {
+  margin-top: 20px;
+  max-width: 15em;
+  font-size: clamp(40px, 5.6vw, 80px);
+  font-weight: 250;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.article-meta { margin-top: 20px; color: var(--muted); font-size: var(--t-note); }
+.article > .lead { max-width: 36em; }
+.article-part { padding-top: clamp(56px, 6vw, 88px); max-width: 880px; }
+.article-part > p, .article-part > ul, .article-part > ol, .article-part > .rule-said { margin-top: 14px; max-width: 40em; }
+.article-part > h2 + p, .article-part > h2 + ol, .article-part > h2 + ul { margin-top: 0; }
+.article-part > h3 { margin-top: 32px; font-size: var(--t-lead); font-weight: 400; line-height: 1.25; }
+.article-part > h3 + p { margin-top: 8px; }
+.article .steps { margin-top: 8px; }
+.article .steps li { grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; padding: 9px 0; }
+.article .note { color: var(--muted); font-size: var(--t-note); }
+.article .policy-table { margin-top: 20px; }
+.rule-said { font-size: var(--t-lead); font-weight: 350; line-height: 1.35; }
+.rule-said li { padding: 6px 0; }
+.article-app { margin-top: 20px; padding: 22px 24px 24px; max-width: 40em; background: var(--slab); border-radius: 20px; }
+.article-app p + p { margin-top: 12px; }
+.article-about { margin-top: 72px; max-width: 40em; color: var(--muted); font-size: var(--t-note); }
+.article-about p + p { margin-top: 8px; }
+.guides > .lead { max-width: 34em; }
+.guides .band-list { margin-top: 40px; }
+.guides .band-list p { margin-top: 4px; max-width: 40em; color: var(--muted); font-size: var(--t-note); }
 
 /* ---------- Rulebook: rules to change, test and add ---------- */
 /* Each rule is a slab on the quiet ground. It rings (indigo, with the glow rising behind it) only
