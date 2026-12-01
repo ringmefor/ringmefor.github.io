@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to wake up only for urgent client messages on iPhone · RingMeFor</title>
+<meta name="description" content="For virtual assistants and freelancers across time zones: set up Slack, Teams, email and your iPhone so only a client's urgent messages wake you. 6 steps.">
+<!-- config:urls --><link rel="canonical" href="https://ringmefor.github.io/guides/urgent-client-messages-at-night.html"><meta property="og:url" content="https://ringmefor.github.io/guides/urgent-client-messages-at-night.html"><meta property="og:site_name" content="RingMeFor"><meta property="og:image" content="https://ringmefor.github.io/images/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ring me for what I name. Two notifications stayed quiet, and an alarm on the Lock Screen at 6:48 rings for Slack, #sre: Database unreachable."><!-- /config:urls -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Working across time zones? How to wake up only for urgent client messages">
+<meta property="og:description" content="Six steps for virtual assistants and freelancers: agree what's urgent, turn down your work apps, and let only urgent client messages ring your iPhone at night.">
+<meta property="article:published_time" content="2026-11-29">
+<meta name="twitter:card" content="summary_large_image">
+<!-- config:smart-banner --><meta name="apple-itunes-app" content="app-id=6828677351"><!-- /config:smart-banner -->
+<meta name="theme-color" content="#f2f2f7">
+<link rel="icon" href="../images/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../images/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="preload" href="../fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=8a9be47f">
+<!-- config:guide --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ringmefor.github.io/guides/urgent-client-messages-at-night.html#article",
+   "headline": "How to wake up only for urgent client messages on iPhone",
+   "description": "For virtual assistants and freelancers across time zones: set up Slack, Teams, email and your iPhone so only a client's urgent messages wake you. 6 steps.",
+   "url": "https://ringmefor.github.io/guides/urgent-client-messages-at-night.html",
+   "mainEntityOfPage": "https://ringmefor.github.io/guides/urgent-client-messages-at-night.html",
+   "image": "https://ringmefor.github.io/images/og.png",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ringmefor.github.io/#developer",
+    "name": "Lance Mikaelo Enriquez",
+    "url": "https://ringmefor.github.io/press.html"
+   },
+   "publisher": {
+    "@type": "Person",
+    "@id": "https://ringmefor.github.io/#developer",
+    "name": "Lance Mikaelo Enriquez",
+    "url": "https://ringmefor.github.io/press.html"
+   },
+   "isPartOf": {
+    "@id": "https://ringmefor.github.io/#website"
+   },
+   "mentions": {
+    "@id": "https://ringmefor.github.io/#app"
+   },
+   "datePublished": "2026-11-29",
+   "dateModified": "2026-11-29"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ringmefor.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://ringmefor.github.io/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to wake up only for urgent client messages on iPhone",
+     "item": "https://ringmefor.github.io/guides/urgent-client-messages-at-night.html"
+    }
+   ]
+  }
+ ]
+}
+</script><!-- /config:guide -->
+<script>
+// The theme picked on this site (theme.js), applied before the page draws.
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  try {
+    var theme = localStorage.getItem("ringmefor-theme");
+    if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+  } catch (error) {}
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="wordmark" href="../">RingMeFor</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      <a href="../#how-it-works">How it works</a>
+      <a href="../#setup">Setup</a>
+      <a href="../#price">Price</a>
+      <a href="../rulebook.html">Rulebook</a>
+      <a href="../help.html">Help</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="icon-moon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="icon-sun" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  </header>
+
+  <main class="page-main article">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../">Home</a></li><li><a href="./">Guides</a></li></ol></nav>
+    <h1 class="article-title">How to wake up only for urgent client messages on iPhone</h1>
+    <p class="article-meta">By <a href="../press.html">Lance Mikaelo Enriquez</a>, who makes RingMeFor. Updated <time datetime="2026-11-29">November 29, 2026</time>, for iOS 27.</p>
+
+    <div class="answer-box">
+      <p class="box-label">Quick answer</p>
+      <p>Agree with each client on what counts as urgent and where they'll send it. Turn down notifications in Slack, Teams and email. Let those apps through your Sleep Focus. Then add an alarm for the urgent messages, because on Silent a work app's notification makes no sound. An alarm app such as RingMeFor can do that last step on iOS 27.</p>
+    </div>
+
+    <div class="needs">
+      <p>Before you start, have these ready:</p>
+      <ul>
+        <li>Your clients' working hours, worked out in your own time zone.</li>
+        <li>An iPhone with iOS 27 or later, for step 4.</li>
+        <li>About 15 minutes, plus a short message to each client.</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="In this guide">
+      <p>In this guide</p>
+      <ul>
+        <li><a href="#agree">Step 1: Agree what counts as urgent</a></li>
+        <li><a href="#quiet-apps">Step 2: Turn down your work apps</a></li>
+        <li><a href="#focus">Step 3: Let client apps through your Sleep Focus</a></li>
+        <li><a href="#ring">Step 4: Make urgent messages ring</a></li>
+        <li><a href="#time-zones">Step 5: Set your hours across time zones</a></li>
+        <li><a href="#test">Step 6: Test it before you rely on it</a></li>
+        <li><a href="#checklist">Quick checklist</a></li>
+      </ul>
+    </nav>
+
+    <section class="article-part" aria-labelledby="agree">
+      <h2 id="agree">Step 1: Agree with each client what counts as urgent</h2>
+      <p>Do this in writing, before the first late-night message. Settle four things:</p>
+      <ul class="plain-list">
+        <li><strong>What counts.</strong> For example, the site is down, a payment failed, or a meeting moved to within the hour.</li>
+        <li><strong>Where they'll send it.</strong> One app, so you only listen to one app at night.</li>
+        <li><strong>How they'll mark it.</strong> A word at the start of the message, such as “urgent”.</li>
+        <li><strong>What can wait</strong> until your morning.</li>
+      </ul>
+      <p>For example, to Mark: “I'm 12 hours ahead of you. If the client portal is down, message me in Teams and start with ‘urgent’. Anything else, I'll answer at 8 AM my time.” Now you have one app and one word to listen for.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="quiet-apps">
+      <h2 id="quiet-apps">Step 2: Turn down notifications in your work apps</h2>
+      <p>The fewer notifications you get, the easier the urgent one is to spot.</p>
+      <ul class="plain-list">
+        <li><strong>Slack:</strong> set notifications to direct messages, mentions and keywords. Add “urgent” to your keywords in Slack's notification settings.</li>
+        <li><strong>Microsoft Teams:</strong> keep notifications for chats and mentions. Turn off channel activity you don't need at night. If your organization allows it, a client can mark a chat message as urgent. Teams then repeats the notification every 2 minutes for 20 minutes, but on Silent the repeats make no sound either.</li>
+        <li><strong>Gmail:</strong> set notifications to high priority only.</li>
+        <li><strong>Apple Mail:</strong> mark your clients as VIPs. Mail can notify you for VIP mail.</li>
+      </ul>
+    </section>
+
+    <section class="article-part" aria-labelledby="focus">
+      <h2 id="focus">Step 3: Let client apps through your Sleep Focus</h2>
+      <ol class="steps">
+        <li><div>Open <strong>Settings</strong>, then tap <strong>Focus</strong>.</div></li>
+        <li><div>Tap <strong>Sleep</strong>, or the Focus you use at night.</div></li>
+        <li><div>Under <strong>Allow Notifications</strong>, tap <strong>Apps</strong>. Check that <strong>Allow Notifications From</strong> is ticked.</div></li>
+        <li><div>Tap <strong>Add</strong> and pick the apps your clients use, such as Slack and Microsoft Teams.
+          <figure class="shot"><img src="../images/guides/focus-sleep-allowed-apps.webp" width="660" height="586" loading="lazy" decoding="async" alt="Sleep Focus app settings with Allow Notifications From ticked, an Add button, and Discord in the allowed apps."><figcaption>One app allowed in Sleep Focus. Add yours the same way.</figcaption></figure></div></li>
+        <li><div>Do the same in every Focus you use at night.</div></li>
+        <li><div>Open <strong>Settings → Notifications</strong> and look at <strong>Scheduled Summary</strong>. If it says Off, you're done. If it's on, tap it and switch those apps off under <strong>Apps in Summary</strong>.
+          <figure class="shot"><img src="../images/guides/notifications-scheduled-summary-off.webp" width="660" height="236" loading="lazy" decoding="async" alt="Settings, Notifications: Scheduled Summary Off, Show Previews When Unlocked, Screen Sharing Notifications Off."><figcaption>Scheduled Summary is Off, so nothing is held back.</figcaption></figure></div></li>
+      </ol>
+      <p>This lets client notifications reach you. It doesn't make them ring. On Silent they still arrive without a sound, and with Silent off, each one plays its sound once.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="ring">
+      <h2 id="ring">Step 4: Make the urgent messages ring</h2>
+      <p>iPhone settings can't do this step. You need an app that turns a matching notification into an alarm, because alarms sound on Silent. RingMeFor is one that does this, on iOS 27. Free, it rings for one app with one rule: enough for one client in one app.</p>
+      <ol class="steps">
+        <li><div>Install <strong>RingMeFor</strong> and open it. Tap <strong>Get Started</strong>.</div></li>
+        <li><div>Pick the app your client uses, such as Microsoft Teams.</div></li>
+        <li><div>Follow the setup to add that app to the RingMeFor shortcut and turn on its automation. It takes a couple of minutes, and each screen shows what to tap.
+          <figure class="shot"><img src="../images/app/setup-2.webp" width="660" height="1434" loading="lazy" decoding="async" alt="RingMeFor's setup, step 2 of 4: Add Slack and Microsoft Teams to it. Pictures show where to tap Edit in the RingMeFor shortcut, then + next to the app names."><figcaption>The setup shows where to tap. Step 2 adds your work apps to the shortcut.</figcaption></figure></div></li>
+        <li><div>On RingMeFor's Home screen, tap the app, then its rule.</div></li>
+        <li><div>Next to <strong>Ring for</strong>, choose <strong>Only certain words or people</strong>.</div></li>
+        <li><div>Under <strong>People</strong>, type your client's name as it shows in their notifications, such as Mark, and tap <strong>Add</strong>. Or, under <strong>Words</strong>, add the word you agreed, such as “urgent”.
+          <figure class="shot"><img src="../images/app/rule.webp" width="660" height="1434" loading="lazy" decoding="async" alt="RingMeFor's Edit Rule screen, with a Words list (outage, P1, unreachable, @channel) and a People list (Donnie), each with a field to add more."><figcaption>The rule screen: words go under Words, names under People.</figcaption></figure></div></li>
+        <li><div>Tap <strong>Save</strong>.</div></li>
+      </ol>
+      <h3>Example rules for client work</h3>
+      <ul class="plain-list">
+        <li>Microsoft Teams, messages from Mark.</li>
+        <li>Slack, messages that say “urgent” or “@Kimmie”.</li>
+        <li>Gmail, messages that say “site down”, on weeknights from 22:00 to 07:00 (Pro).</li>
+      </ul>
+      <h3>Optional: ring only when they write twice</h3>
+      <ol class="steps">
+        <li><div>In the rule, under <strong>Repeats</strong>, turn on <strong>Only when it comes again</strong>.</div></li>
+        <li><div>Set it to <strong>2 times</strong>, <strong>Within</strong> 5 minutes.</div></li>
+        <li><div>Turn on <strong>From the same person</strong>, so each person counts on their own.</div></li>
+      </ol>
+      <p>Now a client who writes twice in 5 minutes rings, and a single “thanks!” doesn't.</p>
+      <h3>More than one client or app?</h3>
+      <p>RingMeFor Pro, US$4.99 paid once, lets every app ring. A group puts Slack, Teams and Outlook together, with one rule for all three, such as “from Mark”.</p>
+      <figure class="shot"><img src="../images/app/group.webp" width="660" height="1434" loading="lazy" decoding="async" alt="A RingMeFor group named Work with Slack, Microsoft Teams and Outlook, and one rule for all of them, My manager: ASAP, urgent, Mark, repeats."><figcaption>A Work group: one “My manager” rule covers Slack, Teams and Outlook.</figcaption></figure>
+      <p><a data-config="store-link" href="https://apps.apple.com/us/app/ringmefor-notification-alarm/id6828677351">Get RingMeFor on the App Store</a>. It needs iOS 27.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="time-zones">
+      <h2 id="time-zones">Step 5: Set your hours across time zones</h2>
+      <p>A rule's schedule follows your iPhone's clock and time zone. So work out your client's hours in your own time first.</p>
+      <p>For example, Mark works 9 AM to 5 PM in New York. In Manila, that's 9 PM to 5 AM from March to early November, and 10 PM to 6 AM from November to March. New York changes its clocks and the Philippines doesn't, so check the dates each year.</p>
+      <ol class="steps">
+        <li><div>Open the rule.</div></li>
+        <li><div>Under <strong>When</strong>, turn on <strong>Only on a schedule</strong>. This needs Pro.</div></li>
+        <li><div>Set <strong>From</strong> and <strong>Until</strong> in your time, such as 21:00 to 05:00.</div></li>
+        <li><div>Tap <strong>Days</strong> and pick the days the schedule starts on, such as Monday to Friday.</div></li>
+        <li><div>Tap <strong>Save</strong>.</div></li>
+      </ol>
+      <p>A schedule that runs past midnight belongs to the day it starts, so Monday 21:00 to 05:00 also covers early Tuesday.</p>
+      <p>No Pro? Tap <strong>For…</strong> on RingMeFor's Home screen when you go to bed and pick 8 hours. Or pause an app until 8 AM.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="test">
+      <h2 id="test">Step 6: Test it before you rely on it</h2>
+      <ol class="steps">
+        <li><div>In RingMeFor, tap <strong>Settings</strong>, then <strong>Test with the Phone Locked</strong>.</div></li>
+        <li><div>Tap <strong>Start the Test</strong> and lock your iPhone. A test alarm rings within about 20 seconds.</div></li>
+        <li><div>On the Home screen, tap the app, then <strong>Why Didn't It Ring?</strong>.</div></li>
+        <li><div>Under <strong>Check a message</strong>, type a message like your client's. It tells you whether it would ring, and which rule.</div></li>
+        <li><div>Ask your client to send one real test on the first night.</div></li>
+        <li><div>Back on the test screen, turn on <strong>Check every night</strong>. You'll get a warning if the shortcut stops passing notifications on.
+          <figure class="shot"><img src="../images/app/history.webp" width="660" height="1434" loading="lazy" decoding="async" alt="RingMeFor's History: an alarm at 9:35 AM for Microsoft Teams, Work: My manager, Mark: Client call moved up. Join ASAP?, stopped at 9:36 AM, and a Slack alarm at 6:48 AM for #sre, Database unreachable."><figcaption>History shows what rang and why. Here, Mark's Teams message at 9:35 AM.</figcaption></figure></div></li>
+      </ol>
+    </section>
+
+    <section class="article-part" aria-labelledby="limits">
+      <h2 id="limits">What it can't do</h2>
+      <ul class="plain-list">
+        <li>It only rings for notifications your iPhone gets. If the client's app doesn't send one, or your phone is offline, nothing rings.</li>
+        <li>After a restart, nothing rings until you unlock your iPhone once. If you rely on it overnight, turn off automatic iOS updates, or unlock your iPhone after one.</li>
+        <li>It's a backup for messages you care about. Keep your client's phone number handy too.</li>
+      </ul>
+    </section>
+
+    <section class="article-part" aria-labelledby="checklist">
+      <h2 id="checklist">Quick checklist</h2>
+      <ul class="checklist">
+        <li>Each client knows what counts as urgent, which app to use and which word to start with.</li>
+        <li>Slack, Teams and email only notify you for direct messages, mentions, keywords or VIPs.</li>
+        <li>Your client apps are allowed in your Sleep Focus and kept out of Scheduled Summary.</li>
+        <li>An alarm rule rings for your client's name or your agreed word.</li>
+        <li>The rule's hours are set in your time zone, and you've noted when the clocks change.</li>
+        <li>You've run a locked-phone test, and your client has sent a real one.</li>
+      </ul>
+    </section>
+
+    <div class="article-about">
+      <p>Lance Mikaelo Enriquez makes RingMeFor. RingMeFor is his app, so weigh what this guide says about it with that in mind.</p>
+      <p>iOS changes. If a step here no longer matches your iPhone, write to <a href="mailto:lancemikaelo.enriquez@gmail.com?subject=Guide%20correction">lancemikaelo.enriquez@gmail.com</a>.</p>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="More">
+      <a href="../help.html">Help</a>
+      <a href="./">Guides</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../press.html">Press</a>
+      <a href="mailto:lancemikaelo.enriquez@gmail.com">lancemikaelo.enriquez@gmail.com</a>
+    </nav>
+    <fieldset class="appearance">
+      <legend>Appearance</legend>
+      <div class="segment">
+        <label><input type="radio" name="appearance" value="system"><span>System</span></label>
+        <label><input type="radio" name="appearance" value="light"><span>Light</span></label>
+        <label><input type="radio" name="appearance" value="dark"><span>Dark</span></label>
+      </div>
+    </fieldset>
+    <p>© 2026 Lance Mikaelo Enriquez</p>
+    <p>This site sets no cookies and loads nothing from other servers. Light or Dark, once picked, is kept in this browser only.</p>
+    <p>Apple, iPhone, Apple Watch and Dynamic Island are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. Other apps named on this site belong to their owners. RingMeFor isn't affiliated with them.</p>
+  </div>
+</footer>
+<script src="../scroll.js?v=4484f1fb" defer></script>
+<script src="../theme.js?v=ffcca006" defer></script>
+</body>
+</html>

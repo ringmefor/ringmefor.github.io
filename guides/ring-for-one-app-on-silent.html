@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Make your iPhone ring for one app, even on Silent · RingMeFor</title>
-<meta name="description" content="On Silent, iPhone mutes every app, even ones a Focus allows. The ways to make one app ring anyway: Emergency Bypass, Critical Alerts, Shortcuts and RingMeFor.">
+<title>How to let one app bypass Silent mode on iPhone (2026) · RingMeFor</title>
+<meta name="description" content="Silent mode mutes every app, even ones your Focus allows. How to make one app ring anyway on iPhone: Emergency Bypass, Critical Alerts or an alarm app.">
 <!-- config:urls --><link rel="canonical" href="https://ringmefor.github.io/guides/ring-for-one-app-on-silent.html"><meta property="og:url" content="https://ringmefor.github.io/guides/ring-for-one-app-on-silent.html"><meta property="og:site_name" content="RingMeFor"><meta property="og:image" content="https://ringmefor.github.io/images/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ring me for what I name. Two notifications stayed quiet, and an alarm on the Lock Screen at 6:48 rings for Slack, #sre: Database unreachable."><!-- /config:urls -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="Make your iPhone ring for one app, even on Silent">
-<meta property="og:description" content="Silent mode mutes every app, even ones a Focus allows. Here are the ways to make one app ring anyway, free ones first.">
+<meta property="og:title" content="iPhone on Silent, but one app needs to ring? Your 3 options">
+<meta property="og:description" content="Silent mode mutes every app, even ones your Focus allows. Here's how to make one app ring anyway, with the free ways first.">
 <meta property="article:published_time" content="2026-11-29">
 <meta name="twitter:card" content="summary_large_image">
 <!-- config:smart-banner --><meta name="apple-itunes-app" content="app-id=6828677351"><!-- /config:smart-banner -->
@@ -17,7 +17,7 @@
 <link rel="icon" href="../images/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 <link rel="preload" href="../fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=2b61d2b0">
+<link rel="stylesheet" href="../site.css?v=8a9be47f">
 <!-- config:guide --><script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -25,8 +25,8 @@
   {
    "@type": "Article",
    "@id": "https://ringmefor.github.io/guides/ring-for-one-app-on-silent.html#article",
-   "headline": "How to make your iPhone ring for one app, even on Silent",
-   "description": "On Silent, iPhone mutes every app, even ones a Focus allows. The ways to make one app ring anyway: Emergency Bypass, Critical Alerts, Shortcuts and RingMeFor.",
+   "headline": "How to let one app bypass Silent mode on iPhone",
+   "description": "Silent mode mutes every app, even ones your Focus allows. How to make one app ring anyway on iPhone: Emergency Bypass, Critical Alerts or an alarm app.",
    "url": "https://ringmefor.github.io/guides/ring-for-one-app-on-silent.html",
    "mainEntityOfPage": "https://ringmefor.github.io/guides/ring-for-one-app-on-silent.html",
    "image": "https://ringmefor.github.io/images/og.png",
@@ -70,7 +70,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "How to make your iPhone ring for one app, even on Silent",
+     "name": "How to let one app bypass Silent mode on iPhone",
      "item": "https://ringmefor.github.io/guides/ring-for-one-app-on-silent.html"
     }
    ]
@@ -107,72 +107,154 @@
 
   <main class="page-main article">
     <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../">Home</a></li><li><a href="./">Guides</a></li></ol></nav>
-    <h1 class="article-title">How to make your iPhone ring for one app, even on Silent</h1>
+    <h1 class="article-title">How to let one app bypass Silent mode on iPhone</h1>
     <p class="article-meta">By <a href="../press.html">Lance Mikaelo Enriquez</a>, who makes RingMeFor. Updated <time datetime="2026-11-29">November 29, 2026</time>, for iOS 27.</p>
-    <p class="lead">On Silent, an iPhone mutes the sound of every app's notifications, including the apps a Focus lets through. What still sounds: Clock alarms and timers, Critical Alerts from apps Apple allows to send them, and calls and texts from a contact with Emergency Bypass on. So to make one app ring, its notification has to set off an alarm. On iOS 27, Shortcuts can do that as each notification comes in, and RingMeFor uses it to ring an alarm for only the messages you name.</p>
+
+    <div class="answer-box">
+      <p class="box-label">Quick answer</p>
+      <p>For most apps, there's no setting for this. Silent mode mutes every app's notification sounds, even apps your Focus allows. These still make a sound on Silent:</p>
+      <ul>
+        <li><strong>Calls and texts from one contact</strong>, if you turn on Emergency Bypass for them.</li>
+        <li><strong>Critical Alerts</strong>, from the few apps Apple allows to send them.</li>
+        <li><strong>Alarms and timers</strong>, like the ones in the Clock app.</li>
+      </ul>
+      <p>So for any other app, its notification has to set off an alarm. On iOS 27, an alarm app such as RingMeFor can do that for you.</p>
+    </div>
+
+    <nav class="toc" aria-label="In this guide">
+      <p>In this guide</p>
+      <ul>
+        <li><a href="#why-silent">Why Silent mutes apps your Focus allows</a></li>
+        <li><a href="#emergency-bypass">Way 1: Emergency Bypass, for calls and texts</a></li>
+        <li><a href="#critical-alerts">Way 2: Critical Alerts, if the app has them</a></li>
+        <li><a href="#alarm">Way 3: An alarm for any app's notifications</a></li>
+        <li><a href="#compare">Which way should you use?</a></li>
+        <li><a href="#checklist">Quick checklist</a></li>
+      </ul>
+    </nav>
 
     <section class="article-part" aria-labelledby="why-silent">
-      <h2 id="why-silent">Why doesn't an app I allowed in a Focus ring on Silent?</h2>
-      <p>A Focus and Silent mode do different jobs. A Focus decides which notifications reach you: the apps and people you allow come through, and the others wait. Silent mode decides whether anything makes a sound, and it mutes every app's notifications, allowed ones included.</p>
-      <p>Time Sensitive notifications work the same way. They come through a Focus right away, but on Silent they arrive without a sound.</p>
-      <p>Turning Silent mode off doesn't help with one app either. Then every app makes its sound, and a notification sound plays once and stops, which is easy to sleep through.</p>
+      <h2 id="why-silent">Why doesn't an app I allowed in my Focus ring on Silent?</h2>
+      <p>Because a Focus and Silent mode do two different jobs:</p>
+      <ul class="plain-list">
+        <li><strong>A Focus</strong> decides which notifications reach you. Apps and people you allow come through. Others wait.</li>
+        <li><strong>Silent mode</strong> decides whether anything makes a sound. It mutes every app's notifications, including the ones your Focus allows.</li>
+      </ul>
+      <p>Time Sensitive notifications work the same way. They get through a Focus, but on Silent they still make no sound.</p>
+      <p>Turning Silent mode off doesn't solve it either. Then every app makes noise, and each notification sound plays once and stops. That's easy to sleep through.</p>
     </section>
 
     <section class="article-part" aria-labelledby="emergency-bypass">
-      <h2 id="emergency-bypass">Can Emergency Bypass make one app ring?</h2>
-      <p>Only for calls and texts. Emergency Bypass is a setting on a contact's ringtone and text tone, so it covers that person's calls in Phone and messages in Messages. It doesn't cover WhatsApp, Slack or any other app.</p>
+      <h2 id="emergency-bypass">Way 1: Emergency Bypass, for calls and texts</h2>
+      <p>Use this if the person can phone you, or text you in Messages. It's free and built into iOS. It doesn't work for WhatsApp, Slack or any other app.</p>
       <ol class="steps">
-        <li><span>Open <strong>Contacts</strong> and tap the person, then <strong>Edit</strong>.</span></li>
-        <li><span>Tap <strong>Ringtone</strong> and turn on <strong>Emergency Bypass</strong>, then tap <strong>Done</strong>.</span></li>
-        <li><span>For their texts, tap <strong>Text Tone</strong> and turn it on there too.</span></li>
+        <li><div>Open <strong>Contacts</strong>.</div></li>
+        <li><div>Tap the person's name.</div></li>
+        <li><div>Tap <strong>Edit</strong>.</div></li>
+        <li><div>Tap <strong>Ringtone</strong>.</div></li>
+        <li><div>Turn on <strong>Emergency Bypass</strong>, then tap <strong>✓</strong> at the top right.
+          <figure class="shot"><img src="../images/guides/ringtone-emergency-bypass.webp" width="660" height="550" loading="lazy" decoding="async" alt="The Ringtone screen for a contact, with the Emergency Bypass switch turned on and a checkmark button at the top right."><figcaption>Turn on Emergency Bypass, then tap ✓.</figcaption></figure></div></li>
+        <li><div>Tap <strong>Text Tone</strong>, turn on <strong>Emergency Bypass</strong> there too, and tap <strong>✓</strong>.
+          <figure class="shot"><img src="../images/guides/contact-emergency-bypass-on.webp" width="660" height="450" loading="lazy" decoding="async" alt="A contact card for Naomi. Under Ringtone and Text Tone it says Emergency Bypass On."><figcaption>Done: both Ringtone and Text Tone say Emergency Bypass On.</figcaption></figure></div></li>
+        <li><div>Tap <strong>Done</strong> to save the contact.</div></li>
       </ol>
-      <p>Their calls and texts then sound even with Silent mode or a Focus on. It's free and built in, so if the person can call or text you when it can't wait, start here.</p>
+      <p>Now that person's calls and texts make a sound, even on Silent or in a Focus.</p>
     </section>
 
     <section class="article-part" aria-labelledby="critical-alerts">
-      <h2 id="critical-alerts">Which apps can ring through Silent on their own?</h2>
-      <p>Apps that send Critical Alerts. Apple lets only some apps send them, such as apps for health, home security and public safety, and they sound even with Silent mode or a Focus on. If one of your apps has them, keep them on: <strong>Settings → Notifications</strong>, tap the app, then <strong>Critical Alerts</strong>.</p>
-      <p>You can't add Critical Alerts to an app that doesn't offer them, and most chat and email apps send ordinary notifications.</p>
+      <h2 id="critical-alerts">Way 2: Critical Alerts, if the app has them</h2>
+      <p>Critical Alerts make a sound even on Silent and in a Focus. But Apple only lets some apps send them, such as apps for health, home security and public safety. You can't add them to an app that doesn't offer them, and most chat and email apps don't.</p>
+      <p>To check whether an app has them:</p>
+      <ol class="steps">
+        <li><div>Open <strong>Settings</strong>.</div></li>
+        <li><div>Tap <strong>Notifications</strong>.</div></li>
+        <li><div>Tap the app.</div></li>
+        <li><div>Look for <strong>Critical Alerts</strong>. If it's there, turn it on.<!-- SCREENSHOT NEEDED: Settings › Notifications › an app that offers them (for example a home security app) › Critical Alerts switch on --></div></li>
+      </ol>
+      <p>No Critical Alerts switch? Then that app can't ring on Silent by itself.</p>
     </section>
 
+    <section class="article-part" aria-labelledby="alarm">
+      <h2 id="alarm">Way 3: An alarm for any app's notifications</h2>
+      <p>Alarms always sound on Silent. So to make any other app ring, its notification has to set off an alarm. Your iPhone can't do that on its own. On iOS 27, an app can, using the Shortcuts automation “When I receive a notification”.</p>
+      <p>RingMeFor is one app that does this. You choose the app, and if you like, the people or words to listen for. When a matching notification arrives, it rings a real iOS alarm with Snooze and Stop, even on Silent. Notifications that don't match arrive as usual.</p>
 
-    <section class="article-part" aria-labelledby="ringmefor">
-      <h2 id="ringmefor">How does RingMeFor make one app ring?</h2>
-      <p>RingMeFor is the app I make for this. It uses the same Shortcuts notification automation, set up once for all your apps. Each notification is checked on your iPhone against your rules: the apps, the people and the words you name. A match rings an iOS alarm, like the Clock app's, with Stop and Snooze on the Lock Screen, even with Silent mode or a Focus on. Everything else stays quiet.</p>
-      <ul class="rule-said">
-        <li>Ring me for Slack when it says “outage”, “P1” or “unreachable”.</li>
-        <li>Ring me for Microsoft Teams when it's from Mark.</li>
-        <li>Ring me for WhatsApp when it's from Naomi.</li>
+      <h3>What you'll need</h3>
+      <ul class="plain-list">
+        <li>An iPhone with iOS 27 or later.</li>
+        <li>RingMeFor from the App Store. It's free for one app with one rule.</li>
+        <li>About 2 minutes for the one-time setup. The app shows you each step.</li>
       </ul>
-      <p>Setup takes a couple of minutes: add the RingMeFor shortcut, add your apps to it and turn on its automation. RingMeFor shows each step. It needs iOS 27. It's free for one app with one rule; RingMeFor Pro is US$4.99, paid once, for every app, schedules, groups and sounds.</p>
-      <p><a data-config="store-link" href="https://apps.apple.com/us/app/ringmefor-notification-alarm/id6828677351">Get RingMeFor on the App Store</a>, see <a href="../#setup">how it connects</a>, or start from a rule in the <a href="../rulebook.html">Rulebook</a>.</p>
+
+      <h3 id="set-up">Set it up</h3>
+      <ol class="steps">
+        <li><div>Install <strong>RingMeFor</strong> from the App Store and open it.</div></li>
+        <li><div>Tap <strong>Get Started</strong>. When iOS asks whether RingMeFor can set alarms, allow it.</div></li>
+        <li><div>Pick the app you want to ring, such as Slack.</div></li>
+        <li><div>Tap <strong>Add the RingMeFor shortcut</strong>. The Shortcuts app opens.
+          <figure class="shot"><img src="../images/app/setup-1.webp" width="660" height="1434" loading="lazy" decoding="async" alt="RingMeFor's setup, step 1 of 4: Add the RingMeFor shortcut. A picture shows the Add Shortcut button in Shortcuts, above the buttons Add the RingMeFor shortcut and I already have it."><figcaption>RingMeFor's setup shows each step. This is step 1: add its shortcut.</figcaption></figure></div></li>
+        <li><div>Tap <strong>Add Shortcut</strong>, then go back to RingMeFor.</div></li>
+        <li><div>Tap <strong>Open the RingMeFor shortcut</strong>, then <strong>Edit</strong> at the top right.</div></li>
+        <li><div>Tap <strong>+</strong> next to the app names. Find your app and tap it.
+          <figure class="shot wide"><img src="../images/help-shortcut-apps.png" width="900" height="401" loading="lazy" decoding="async" alt="The RingMeFor shortcut in Shortcuts: “When I receive a notification from RingMeFor or Reminders”, with the + button to add another app circled."><figcaption>In Shortcuts, tap + to add your app to the list.</figcaption></figure></div></li>
+        <li><div>Tap the round arrow next to <strong>+</strong>, then turn on <strong>Automation</strong>. <strong>Notify</strong> can stay off.
+          <figure class="shot wide"><img src="../images/help-automation.png" width="900" height="553" loading="lazy" decoding="async" alt="The RingMeFor shortcut with Slack added to its list of apps, the Automation switch turned on and the Notify switch off."><figcaption>Automation has to be on. Without it, nothing rings.</figcaption></figure></div></li>
+        <li><div>Go back to RingMeFor. Tap <strong>Test with the Phone Locked</strong>, then <strong>Start the Test</strong>.</div></li>
+        <li><div>Lock your iPhone. A test alarm rings within about 20 seconds.</div></li>
+      </ol>
+      <p class="note">First test? Go to the Home Screen instead of locking your iPhone. If Shortcuts asks whether RingMeFor can run, tap <strong>Always Allow</strong>. Then run the test again with your iPhone locked.</p>
+
+      <h3 id="choose">Choose what rings</h3>
+      <p>Each app starts with a ready-made rule. Slack's rings for “urgent”, “@here”, “@channel” and “incident”. To change it:</p>
+      <ol class="steps">
+        <li><div>On RingMeFor's Home screen, tap the app.</div></li>
+        <li><div>Tap its rule.</div></li>
+        <li><div>Next to <strong>Ring for</strong>, choose <strong>Every notification</strong> or <strong>Only certain words or people</strong>.</div></li>
+        <li><div>Type a word under <strong>Words</strong>, or a name under <strong>People</strong>, and tap <strong>Add</strong>.
+          <figure class="shot"><img src="../images/app/rule.webp" width="660" height="1434" loading="lazy" decoding="async" alt="RingMeFor's Edit Rule screen for a rule named Outages. Ring for: Only certain words or people. Words: outage, P1, unreachable, @channel. People: Donnie."><figcaption>A Slack rule that rings for “outage”, “P1”, “unreachable” or “@channel”, or for any message from Donnie.</figcaption></figure></div></li>
+        <li><div>Tap <strong>Save</strong>.</div></li>
+      </ol>
+      <p>When a notification matches, this is what you see and hear, on Silent too:</p>
+      <figure class="shot"><img src="../images/app/alarm-0648.webp" width="660" height="1431" loading="lazy" decoding="async" alt="A RingMeFor alarm on the Lock Screen at 6:48: Slack, #sre: Database unreachable, with a Snooze button and slide to stop."><figcaption>An alarm for a Slack message in #sre. Tap Snooze, or slide to stop it.</figcaption></figure>
+      <p>Free RingMeFor rings for one app with one rule. RingMeFor Pro is US$4.99, paid once, for every app, schedules, groups and sounds. <a data-config="store-link" href="https://apps.apple.com/us/app/ringmefor-notification-alarm/id6828677351">Get RingMeFor on the App Store</a>, or start from a ready rule in the <a href="../rulebook.html">Rulebook</a>.</p>
     </section>
 
     <section class="article-part" aria-labelledby="compare">
-      <h2 id="compare">Which way should I use?</h2>
-      <p>Use the free, built-in ways where they fit, and an alarm where they don't.</p>
+      <h2 id="compare">Which way should you use?</h2>
+      <p>Start with the free, built-in ways. Use an alarm where they don't reach.</p>
       <table class="policy-table">
-        <caption class="sr-only">Ways to make an iPhone ring for one app's notifications</caption>
-        <thead><tr><th scope="col">Way</th><th scope="col">Works for</th><th scope="col">Rings on Silent?</th><th scope="col">Cost</th></tr></thead>
+        <caption class="sr-only">Ways to make one app make a sound on an iPhone in Silent mode</caption>
+        <thead><tr><th scope="col">Way</th><th scope="col">Works for</th><th scope="col">Sound on Silent?</th><th scope="col">Cost</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Emergency Bypass</th><td data-label="Works for">Calls and texts from one contact</td><td data-label="Rings on Silent?">Yes</td><td data-label="Cost">Free, built in</td></tr>
-          <tr><th scope="row">Allowing the app in a Focus</th><td data-label="Works for">Any app</td><td data-label="Rings on Silent?">No: it arrives without a sound</td><td data-label="Cost">Free, built in</td></tr>
-          <tr><th scope="row">Time Sensitive notifications</th><td data-label="Works for">Apps that send them</td><td data-label="Rings on Silent?">No</td><td data-label="Cost">Free, built in</td></tr>
-          <tr><th scope="row">Critical Alerts</th><td data-label="Works for">Apps Apple allows to send them</td><td data-label="Rings on Silent?">Yes</td><td data-label="Cost">Free, if the app has them</td></tr>
-          <tr><th scope="row">RingMeFor</th><td data-label="Works for">Any app, on iOS 27, by app, person and word</td><td data-label="Rings on Silent?">Yes, an iOS alarm</td><td data-label="Cost">Free for one app; Pro US$4.99 once</td></tr>
+          <tr><th scope="row">Emergency Bypass</th><td data-label="Works for">Calls and texts from one contact</td><td data-label="Sound on Silent?">Yes</td><td data-label="Cost">Free, built in</td></tr>
+          <tr><th scope="row">Allowing the app in a Focus</th><td data-label="Works for">Any app</td><td data-label="Sound on Silent?">No, it arrives without a sound</td><td data-label="Cost">Free, built in</td></tr>
+          <tr><th scope="row">Time Sensitive notifications</th><td data-label="Works for">Apps that send them</td><td data-label="Sound on Silent?">No</td><td data-label="Cost">Free, built in</td></tr>
+          <tr><th scope="row">Critical Alerts</th><td data-label="Works for">Apps Apple allows to send them</td><td data-label="Sound on Silent?">Yes</td><td data-label="Cost">Free, if the app has them</td></tr>
+          <tr><th scope="row">An alarm app (RingMeFor)</th><td data-label="Works for">Any app on iOS 27, by app, person or word</td><td data-label="Sound on Silent?">Yes, as an iOS alarm</td><td data-label="Cost">Free for one app; Pro US$4.99 once</td></tr>
         </tbody>
       </table>
     </section>
 
     <section class="article-part" aria-labelledby="limits">
-      <h2 id="limits">What can stop it from ringing?</h2>
+      <h2 id="limits">Before you rely on it</h2>
       <ul class="plain-list">
         <li>Every way that starts from a notification needs the notification to arrive. If the app doesn't send one, or your iPhone is offline, nothing rings.</li>
-        <li>With a Focus on, allow the apps you rely on in it, and keep them out of Scheduled Summary, so their notifications aren't held back.</li>
-        <li>After your iPhone restarts, RingMeFor rings nothing until you unlock it once.</li>
-        <li>RingMeFor is a backup for the messages you care about, not an emergency, medical or safety alarm. If an app offers Critical Alerts, keep them on.</li>
+        <li>If you use a Focus, allow the app in it. Keep the app out of <strong>Scheduled Summary</strong>, so its notifications aren't held back.</li>
+        <li>After your iPhone restarts, RingMeFor can't ring until you unlock it once.</li>
+        <li>RingMeFor is a backup for messages you care about, not an emergency, medical or safety alarm. If an app offers Critical Alerts, keep them on.</li>
       </ul>
-      <p>More in <a href="../help.html#not-ringing">It didn't ring</a>, on the help page.</p>
+      <p>Something not ringing? See <a href="../help.html#not-ringing">It didn't ring</a> on the help page.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="checklist">
+      <h2 id="checklist">Quick checklist</h2>
+      <ul class="checklist">
+        <li>Calls or texts from one person: turn on <strong>Emergency Bypass</strong> for their Ringtone and Text Tone.</li>
+        <li>An app with Critical Alerts: turn them on in <strong>Settings → Notifications</strong>.</li>
+        <li>Any other app: set up an alarm app on iOS 27, then run a test with your iPhone locked.</li>
+        <li>Using a Focus: allow the app in it, and keep it out of Scheduled Summary.</li>
+        <li>After a restart: unlock your iPhone once.</li>
+      </ul>
     </section>
 
     <div class="article-about">

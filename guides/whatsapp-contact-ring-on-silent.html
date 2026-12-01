@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to make one WhatsApp contact ring on iPhone, even on Silent · RingMeFor</title>
+<meta name="description" content="WhatsApp has no Emergency Bypass. How to make one person's WhatsApp, Viber, Messenger or LINE messages ring on your iPhone at night, even on Silent.">
+<!-- config:urls --><link rel="canonical" href="https://ringmefor.github.io/guides/whatsapp-contact-ring-on-silent.html"><meta property="og:url" content="https://ringmefor.github.io/guides/whatsapp-contact-ring-on-silent.html"><meta property="og:site_name" content="RingMeFor"><meta property="og:image" content="https://ringmefor.github.io/images/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ring me for what I name. Two notifications stayed quiet, and an alarm on the Lock Screen at 6:48 rings for Slack, #sre: Database unreachable."><!-- /config:urls -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is there Emergency Bypass for WhatsApp? How to let one person wake you">
+<meta property="og:description" content="WhatsApp, Viber, Messenger and LINE can't ring through Silent on their own. Here's how to let one person's messages wake you while group chats don't ring.">
+<meta property="article:published_time" content="2026-11-29">
+<meta name="twitter:card" content="summary_large_image">
+<!-- config:smart-banner --><meta name="apple-itunes-app" content="app-id=6828677351"><!-- /config:smart-banner -->
+<meta name="theme-color" content="#f2f2f7">
+<link rel="icon" href="../images/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../images/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="preload" href="../fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=8a9be47f">
+<!-- config:guide --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ringmefor.github.io/guides/whatsapp-contact-ring-on-silent.html#article",
+   "headline": "How to make one WhatsApp contact ring on iPhone, even on Silent",
+   "description": "WhatsApp has no Emergency Bypass. How to make one person's WhatsApp, Viber, Messenger or LINE messages ring on your iPhone at night, even on Silent.",
+   "url": "https://ringmefor.github.io/guides/whatsapp-contact-ring-on-silent.html",
+   "mainEntityOfPage": "https://ringmefor.github.io/guides/whatsapp-contact-ring-on-silent.html",
+   "image": "https://ringmefor.github.io/images/og.png",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ringmefor.github.io/#developer",
+    "name": "Lance Mikaelo Enriquez",
+    "url": "https://ringmefor.github.io/press.html"
+   },
+   "publisher": {
+    "@type": "Person",
+    "@id": "https://ringmefor.github.io/#developer",
+    "name": "Lance Mikaelo Enriquez",
+    "url": "https://ringmefor.github.io/press.html"
+   },
+   "isPartOf": {
+    "@id": "https://ringmefor.github.io/#website"
+   },
+   "mentions": {
+    "@id": "https://ringmefor.github.io/#app"
+   },
+   "datePublished": "2026-11-29",
+   "dateModified": "2026-11-29"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ringmefor.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://ringmefor.github.io/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to make one WhatsApp contact ring on iPhone, even on Silent",
+     "item": "https://ringmefor.github.io/guides/whatsapp-contact-ring-on-silent.html"
+    }
+   ]
+  }
+ ]
+}
+</script><!-- /config:guide -->
+<script>
+// The theme picked on this site (theme.js), applied before the page draws.
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  try {
+    var theme = localStorage.getItem("ringmefor-theme");
+    if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+  } catch (error) {}
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="wordmark" href="../">RingMeFor</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      <a href="../#how-it-works">How it works</a>
+      <a href="../#setup">Setup</a>
+      <a href="../#price">Price</a>
+      <a href="../rulebook.html">Rulebook</a>
+      <a href="../help.html">Help</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="icon-moon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="icon-sun" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  </header>
+
+  <main class="page-main article">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../">Home</a></li><li><a href="./">Guides</a></li></ol></nav>
+    <h1 class="article-title">How to make one WhatsApp contact ring on iPhone, even on Silent</h1>
+    <p class="article-meta">By <a href="../press.html">Lance Mikaelo Enriquez</a>, who makes RingMeFor. Updated <time datetime="2026-11-29">November 29, 2026</time>, for iOS 27.</p>
+
+    <div class="answer-box">
+      <p class="box-label">Quick answer</p>
+      <p>WhatsApp has no Emergency Bypass, and neither do Viber, Messenger or LINE. On Silent, their messages make no sound, even with a custom tone. You have two options:</p>
+      <ul>
+        <li><strong>Ask the person to call or text you</strong>, and turn on Emergency Bypass for them. It's free and built into iOS.</li>
+        <li><strong>Use an alarm app</strong> such as RingMeFor (iOS 27). It rings an alarm when a WhatsApp message from that person arrives. Group chats don't ring.</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="In this guide">
+      <p>In this guide</p>
+      <ul>
+        <li><a href="#apps-on-silent">Why WhatsApp doesn't ring on Silent</a></li>
+        <li><a href="#emergency-bypass">Option 1: Emergency Bypass, for calls and texts</a></li>
+        <li><a href="#ring">Option 2: An alarm for one person's WhatsApp messages</a></li>
+        <li><a href="#time-zones">Family in another time zone</a></li>
+        <li><a href="#checklist">Quick checklist</a></li>
+      </ul>
+    </nav>
+
+    <section class="article-part" aria-labelledby="apps-on-silent">
+      <h2 id="apps-on-silent">Why doesn't WhatsApp ring on Silent?</h2>
+      <p>WhatsApp, Viber, Messenger and LINE follow Silent mode like every other app. A custom tone for one chat doesn't change that.</p>
+      <p>Allowing the app in your Sleep Focus doesn't fix it either. The messages reach you, but on Silent they still arrive without a sound. And it lets every chat in that app through, not just one person.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="emergency-bypass">
+      <h2 id="emergency-bypass">Option 1: Emergency Bypass, for calls and texts</h2>
+      <p>Use this if the person can phone you, or send a text in Messages, when it can't wait. It covers Phone and Messages only.</p>
+      <ol class="steps">
+        <li><div>Open <strong>Contacts</strong>.</div></li>
+        <li><div>Tap the person's name.</div></li>
+        <li><div>Tap <strong>Edit</strong>.</div></li>
+        <li><div>Tap <strong>Ringtone</strong>.</div></li>
+        <li><div>Turn on <strong>Emergency Bypass</strong>, then tap <strong>✓</strong> at the top right.
+          <figure class="shot"><img src="../images/guides/ringtone-emergency-bypass.webp" width="660" height="550" loading="lazy" decoding="async" alt="The Ringtone screen for a contact, with the Emergency Bypass switch turned on and a checkmark button at the top right."><figcaption>Turn on Emergency Bypass, then tap ✓.</figcaption></figure></div></li>
+        <li><div>Tap <strong>Text Tone</strong>, turn on <strong>Emergency Bypass</strong> there too, and tap <strong>✓</strong>.
+          <figure class="shot"><img src="../images/guides/contact-emergency-bypass-on.webp" width="660" height="450" loading="lazy" decoding="async" alt="A contact card for Naomi. Under Ringtone and Text Tone it says Emergency Bypass On."><figcaption>Done: both Ringtone and Text Tone say Emergency Bypass On.</figcaption></figure></div></li>
+        <li><div>Tap <strong>Done</strong> to save the contact.</div></li>
+      </ol>
+      <p>Then tell them: “If it's urgent, call me or send a text. Don't just send a WhatsApp.”</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="ring">
+      <h2 id="ring">Option 2: An alarm for one person's WhatsApp messages</h2>
+      <p>Alarms sound on Silent. So to make one person's WhatsApp messages ring, each one has to set off an alarm. RingMeFor does this on iOS 27. It works the same for Viber, Messenger and LINE.</p>
+      <h3>What you'll need</h3>
+      <ul class="plain-list">
+        <li>An iPhone with iOS 27 or later.</li>
+        <li>RingMeFor from the App Store. One app with one rule is free: enough for one person in WhatsApp.</li>
+        <li>The person's name exactly as it shows in your WhatsApp notifications.</li>
+      </ul>
+      <h3>Set it up</h3>
+      <ol class="steps">
+        <li><div>Install <strong>RingMeFor</strong> and open it. Tap <strong>Get Started</strong>, and allow alarms when iOS asks.</div></li>
+        <li><div>Pick <strong>WhatsApp</strong>. Viber, Messenger and LINE are in the list too.</div></li>
+        <li><div>Follow the setup to add WhatsApp to the RingMeFor shortcut: tap <strong>+</strong> next to the app names, then tap WhatsApp.
+          <figure class="shot wide"><img src="../images/help-shortcut-apps.png" width="900" height="401" loading="lazy" decoding="async" alt="The RingMeFor shortcut in Shortcuts: “When I receive a notification from RingMeFor or Reminders”, with the + button to add another app circled."><figcaption>In Shortcuts, tap + and pick WhatsApp.</figcaption></figure></div></li>
+        <li><div>Tap the round arrow next to <strong>+</strong> and turn on <strong>Automation</strong>.</div></li>
+        <li><div>Back in RingMeFor, tap <strong>WhatsApp</strong> on the Home screen, then its rule. It starts with the words “urgent” and “emergency”.</div></li>
+        <li><div>Check that <strong>Ring for</strong> says <strong>Only certain words or people</strong>.</div></li>
+        <li><div>Under <strong>People</strong>, type the person's name, such as Max, and tap <strong>Add</strong>.
+          <figure class="shot"><img src="../images/app/rule.webp" width="660" height="1434" loading="lazy" decoding="async" alt="RingMeFor's Edit Rule screen. Under Words: outage, P1, unreachable and @channel, each with a red minus button. Under People: Donnie, and a field to add a name."><figcaption>The rule screen, here for a Slack rule. Names go under People. The red minus button removes a word.</figcaption></figure></div></li>
+        <li><div>To ring only for Max, remove “urgent” and “emergency” with their red minus buttons. Keep them if a message from anyone that says “urgent” should ring too.</div></li>
+        <li><div>Tap <strong>Save</strong>.</div></li>
+        <li><div>Tap <strong>Settings → Test with the Phone Locked</strong>, then <strong>Start the Test</strong>, and lock your iPhone. A test alarm rings within about 20 seconds.</div></li>
+      </ol>
+      <p>When Max writes, an alarm rings with his name on the Lock Screen. It looks like this:</p>
+      <figure class="shot"><img src="../images/alarm-0340.png" width="1040" height="1612" loading="lazy" decoding="async" alt="A RingMeFor alarm on the Lock Screen at 3:40: Messages, Naomi: Landed. Pick me up?, with a Snooze button."><figcaption>An alarm at 3:40 AM for a text from Naomi, with <strong>Show the message</strong> on in RingMeFor's Settings. A WhatsApp alarm shows “WhatsApp · Max” the same way.</figcaption></figure>
+
+      <h3>How group chats work</h3>
+      <p>In a group chat, a person counts when their name starts the message, like “Max: Are you up?”. A message that only mentions them, like “Teresa: ask Max about the flight”, doesn't ring for Max.</p>
+
+      <h3>Optional: ring only if they write twice</h3>
+      <ol class="steps">
+        <li><div>In the rule, under <strong>Repeats</strong>, turn on <strong>Only when it comes again</strong>.</div></li>
+        <li><div>Set it to <strong>2 times</strong>, <strong>Within</strong> 10 minutes.</div></li>
+        <li><div>Turn on <strong>From the same person</strong>.</div></li>
+      </ol>
+      <p>Now one “good night!” doesn't ring, and two messages in 10 minutes wake you.</p>
+
+      <h3>Family on more than one app?</h3>
+      <p>With RingMeFor Pro, US$4.99 paid once, put WhatsApp, Viber, Messenger and LINE in one Family group with one rule for the person. You can also turn on <strong>Ring again</strong> in case you sleep through the first alarm, and choose the sound. The Rulebook has a ready rule under <a href="../rulebook.html#family">Family</a>.</p>
+      <p><a data-config="store-link" href="https://apps.apple.com/us/app/ringmefor-notification-alarm/id6828677351">Get RingMeFor on the App Store</a>. It needs iOS 27.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="time-zones">
+      <h2 id="time-zones">Family in another time zone</h2>
+      <p>With RingMeFor Pro, a rule can ring only on a schedule. The schedule follows your iPhone's clock and time zone, so set your own night hours.</p>
+      <p>For example, Max works in Dubai, 4 hours behind Manila. His 10 PM is your 2 AM. If you only want to be woken between 11 PM and 6 AM your time:</p>
+      <ol class="steps">
+        <li><div>Open the rule.</div></li>
+        <li><div>Under <strong>When</strong>, turn on <strong>Only on a schedule</strong>.</div></li>
+        <li><div>Set <strong>From</strong> to 23:00 and <strong>Until</strong> to 06:00.</div></li>
+        <li><div>Tap <strong>Save</strong>.</div></li>
+      </ol>
+    </section>
+
+    <section class="article-part" aria-labelledby="limits">
+      <h2 id="limits">Before you rely on it</h2>
+      <ul class="plain-list">
+        <li>Notifications for WhatsApp are on in <strong>Settings → Notifications</strong>, and the chat isn't muted in WhatsApp.</li>
+        <li>WhatsApp is allowed in each Focus you use at night, and kept out of Scheduled Summary, so its notifications aren't held back.</li>
+        <li>After your iPhone restarts, nothing rings until you unlock it once.</li>
+        <li>RingMeFor is a backup for messages you care about, not an emergency, medical or safety alarm. For calls that must get through, set up Emergency Bypass too.</li>
+      </ul>
+    </section>
+
+    <section class="article-part" aria-labelledby="checklist">
+      <h2 id="checklist">Quick checklist</h2>
+      <ul class="checklist">
+        <li>Emergency Bypass is on for the person's Ringtone and Text Tone.</li>
+        <li>They know to call or text when it can't wait.</li>
+        <li>For WhatsApp: an alarm rule rings for their name, with “urgent” and “emergency” removed if you only want them.</li>
+        <li>WhatsApp is allowed in your Sleep Focus, and the chat isn't muted.</li>
+        <li>A locked-phone test rang, and you unlock your iPhone after every restart.</li>
+      </ul>
+    </section>
+
+    <div class="article-about">
+      <p>Lance Mikaelo Enriquez makes RingMeFor. RingMeFor is his app, so weigh what this guide says about it with that in mind.</p>
+      <p>iOS changes. If a step here no longer matches your iPhone, write to <a href="mailto:lancemikaelo.enriquez@gmail.com?subject=Guide%20correction">lancemikaelo.enriquez@gmail.com</a>.</p>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="More">
+      <a href="../help.html">Help</a>
+      <a href="./">Guides</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../press.html">Press</a>
+      <a href="mailto:lancemikaelo.enriquez@gmail.com">lancemikaelo.enriquez@gmail.com</a>
+    </nav>
+    <fieldset class="appearance">
+      <legend>Appearance</legend>
+      <div class="segment">
+        <label><input type="radio" name="appearance" value="system"><span>System</span></label>
+        <label><input type="radio" name="appearance" value="light"><span>Light</span></label>
+        <label><input type="radio" name="appearance" value="dark"><span>Dark</span></label>
+      </div>
+    </fieldset>
+    <p>© 2026 Lance Mikaelo Enriquez</p>
+    <p>This site sets no cookies and loads nothing from other servers. Light or Dark, once picked, is kept in this browser only.</p>
+    <p>Apple, iPhone, Apple Watch and Dynamic Island are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. Other apps named on this site belong to their owners. RingMeFor isn't affiliated with them.</p>
+  </div>
+</footer>
+<script src="../scroll.js?v=4484f1fb" defer></script>
+<script src="../theme.js?v=ffcca006" defer></script>
+</body>
+</html>

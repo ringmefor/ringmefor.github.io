@@ -1112,6 +1112,49 @@ ol.fix li::before { content: counter(fix); color: var(--muted); font-variant-num
 .article-app p + p { margin-top: 12px; }
 .article-about { margin-top: 72px; max-width: 40em; color: var(--muted); font-size: var(--t-note); }
 .article-about p + p { margin-top: 8px; }
+/* A guide reads like a lesson: the quick answer on a slab, a short contents list, numbered steps
+   with the screen they show next to them (a phone screen at the size of a phone in the hand, never
+   wider), and a checklist to tick off at the end. */
+.answer-box { margin-top: 36px; padding: 22px 24px 24px; max-width: 40em; background: var(--slab); border-radius: 20px; }
+.answer-box .box-label { font-weight: 500; }
+.answer-box p + p, .answer-box p + ul, .answer-box ul + p { margin-top: 10px; }
+.answer-box ul { list-style: disc; padding-left: 1.2em; }
+.answer-box li { padding: 4px 0; }
+.needs { margin-top: 32px; max-width: 40em; }
+.needs p { color: var(--muted); font-size: var(--t-note); }
+.needs ul { margin-top: 8px; list-style: disc; padding-left: 1.2em; }
+.needs li { padding: 4px 0; }
+.toc { margin-top: 36px; max-width: 40em; }
+.toc p { color: var(--muted); font-size: var(--t-note); }
+.toc ul { margin-top: 8px; padding: 0; list-style: none; }
+.toc li { padding: 4px 0; }
+.article-part > .shot, .article-part > .note { margin-top: 14px; }
+.article-part > h3 + ol, .article-part > h3 + ul { margin-top: 8px; }
+.shot { margin: 16px 0 8px; }
+.shot img { display: block; width: 240px; max-width: 100%; height: auto; border-radius: 26px; box-shadow: 0 0 0 1px var(--hairline); }
+.shot.wide img { width: 100%; max-width: 440px; border-radius: 18px; }
+.shot figcaption { margin-top: 10px; max-width: 28em; color: var(--muted); font-size: var(--t-note); line-height: 1.4; }
+.steps .shot { margin-bottom: 4px; }
+.checklist { list-style: none; padding: 0; max-width: 40em; }
+.checklist li { position: relative; padding: 7px 0 7px 32px; }
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--muted);
+  border-radius: 5px;
+}
+@media (max-width: 600px) {
+  .answer-box { padding: 18px 18px 20px; }
+  .shot img { width: 210px; }
+}
+@media print {
+  .toc { display: none; }
+  .shot img { width: 160px; }
+}
 .guides > .lead { max-width: 34em; }
 .guides .band-list { margin-top: 40px; }
 .guides .band-list p { margin-top: 4px; max-width: 40em; color: var(--muted); font-size: var(--t-note); }
