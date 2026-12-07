@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How RingMeFor matches notifications: words, people and patterns · RingMeFor</title>
+<meta name="description" content="An in-depth guide to RingMeFor's matching: how words, people, Never ring and regular-expression patterns decide which notifications ring, with tested examples.">
+<!-- config:urls --><link rel="canonical" href="https://ringmefor.github.io/guides/advanced-matching.html"><meta property="og:url" content="https://ringmefor.github.io/guides/advanced-matching.html"><meta property="og:site_name" content="RingMeFor"><meta property="og:image" content="https://ringmefor.github.io/images/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ring me for what I name. Two notifications stayed quiet, and an alarm on the Lock Screen at 6:48 rings for Slack, #sre: Database unreachable."><!-- /config:urls -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Make RingMeFor ring for exactly the right notifications">
+<meta property="og:description" content="How words, people, Never ring and patterns work in RingMeFor, with tested examples you can copy and a way to check them before you rely on them.">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<!-- config:smart-banner --><meta name="apple-itunes-app" content="app-id=6828677351"><!-- /config:smart-banner -->
+<meta name="theme-color" content="#f2f2f7">
+<link rel="icon" href="../images/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../images/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="preload" href="../fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=d99bf182">
+<!-- config:guide --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ringmefor.github.io/guides/advanced-matching.html#article",
+   "headline": "How RingMeFor matches notifications: words, people and patterns",
+   "description": "An in-depth guide to RingMeFor's matching: how words, people, Never ring and regular-expression patterns decide which notifications ring, with tested examples.",
+   "url": "https://ringmefor.github.io/guides/advanced-matching.html",
+   "mainEntityOfPage": "https://ringmefor.github.io/guides/advanced-matching.html",
+   "image": "https://ringmefor.github.io/images/og.png",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ringmefor.github.io/#developer",
+    "name": "Lance Mikaelo Enriquez",
+    "url": "https://ringmefor.github.io/press.html"
+   },
+   "publisher": {
+    "@type": "Person",
+    "@id": "https://ringmefor.github.io/#developer",
+    "name": "Lance Mikaelo Enriquez",
+    "url": "https://ringmefor.github.io/press.html"
+   },
+   "isPartOf": {
+    "@id": "https://ringmefor.github.io/#website"
+   },
+   "mentions": {
+    "@id": "https://ringmefor.github.io/#app"
+   },
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-07"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ringmefor.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://ringmefor.github.io/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How RingMeFor matches notifications: words, people and patterns",
+     "item": "https://ringmefor.github.io/guides/advanced-matching.html"
+    }
+   ]
+  }
+ ]
+}
+</script><!-- /config:guide -->
+<script>
+// The theme picked on this site (theme.js), applied before the page draws.
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  try {
+    var theme = localStorage.getItem("ringmefor-theme");
+    if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+  } catch (error) {}
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="wordmark" href="../">RingMeFor</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      <a href="../#how-it-works">How it works</a>
+      <a href="../#setup">Setup</a>
+      <a href="../#price">Price</a>
+      <a href="../rulebook.html">Rulebook</a>
+      <a href="../help.html">Help</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="icon-moon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="icon-sun" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  </header>
+
+  <main class="page-main article">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../">Home</a></li><li><a href="./">Guides</a></li></ol></nav>
+    <h1 class="article-title">How RingMeFor matches notifications: words, people and patterns</h1>
+    <p class="article-meta">By <a href="../press.html">Lance Mikaelo Enriquez</a>, who makes RingMeFor. Updated <time datetime="2026-12-07">December 7, 2026</time>, for iOS 27.</p>
+
+    <div class="answer-box">
+      <p class="box-label">Quick answer</p>
+      <p>A rule set to <strong>Only certain words or people</strong> rings when a notification contains one of its <strong>Words</strong>, comes from one of its <strong>People</strong>, or fits one of its <strong>Patterns</strong>. Any one is enough. <strong>Never ring if it mentions</strong> is checked first and stops the rule. Words forgive capitals, accents, plurals and hyphens. Patterns are regular expressions for text that changes, such as order numbers. Test every rule with <strong>Why Didn't It Ring?</strong> before you rely on it.</p>
+    </div>
+
+    <div class="needs">
+      <p>Before you start, have these ready:</p>
+      <ul>
+        <li><a data-config="store-link" href="https://apps.apple.com/us/app/ringmefor-notification-alarm/id6828677351">RingMeFor</a> on an iPhone with iOS 27 or later, with at least one app set up.</li>
+        <li>A few real notifications from that app, to copy their wording.</li>
+        <li>Words, People, patterns and Never ring are all in the free version.</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="In this guide">
+      <p>In this guide</p>
+      <ul>
+        <li><a href="#what">What RingMeFor reads</a></li>
+        <li><a href="#order">How a rule decides</a></li>
+        <li><a href="#words">Words</a></li>
+        <li><a href="#whole-words">Match whole words only</a></li>
+        <li><a href="#people">People</a></li>
+        <li><a href="#patterns">Patterns</a></li>
+        <li><a href="#recipes">Patterns you can copy</a></li>
+        <li><a href="#never">Never ring if it mentions</a></li>
+        <li><a href="#several">When several rules match</a></li>
+        <li><a href="#test">Test a rule before you rely on it</a></li>
+        <li><a href="#fixes">When it rings for the wrong thing, or doesn't ring</a></li>
+        <li><a href="#checklist">Quick checklist</a></li>
+      </ul>
+    </nav>
+
+    <section class="article-part" aria-labelledby="what">
+      <h2 id="what">What RingMeFor reads</h2>
+      <p>When a notification arrives from an app you set up, the RingMeFor shortcut passes it to RingMeFor, which checks it on your iPhone. Nothing is sent anywhere.</p>
+      <ul class="plain-list">
+        <li><strong>Title:</strong> usually the sender, the channel or an email's subject, such as “Slack, #sre” or “Donnie”.</li>
+        <li><strong>Subtitle:</strong> a second heading some apps add, such as a thread or group name.</li>
+        <li><strong>Text:</strong> the message itself.</li>
+        <li><strong>Sender:</strong> who it's from, when the app says. Only <strong>People</strong> use it.</li>
+      </ul>
+      <p>Words, patterns and Never ring look through the title, subtitle and text together, one after another on separate lines. The app's name isn't part of it: a rule is already for one app, so “Slack” only matches if the notification itself says Slack.</p>
+      <p>Match what the notification <em>shows</em>, not what the full message says. If Slack shortens a long message, only the shortened part arrives.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="order">
+      <h2 id="order">How a rule decides</h2>
+      <p>Each rule has a <strong>Ring for</strong> choice at the top. <strong>Every notification</strong> rings for everything from the app, except what Never ring stops. <strong>Only certain words or people</strong> adds Words, People and Advanced matching, and rings only when one of them fits.</p>
+      <ol class="steps">
+        <li><div><strong>Never ring if it mentions</strong> is checked first. If any of its words is there, the rule doesn't ring, whatever else matches.</div></li>
+        <li><div><strong>Words:</strong> if any word is in the notification, the rule matches.</div></li>
+        <li><div><strong>People:</strong> if the notification is from any of the people, the rule matches.</div></li>
+        <li><div><strong>Patterns:</strong> if any pattern fits, the rule matches.</div></li>
+        <li><div>A match still has to pass the rule's other settings: its hours, Only when it comes again, and Quiet time. Then it rings.</div></li>
+      </ol>
+      <p>Any one match is enough: Words, People and Patterns are alternatives, not requirements. To need two things together, such as a client's name <em>and</em> “urgent”, use a pattern (see <a href="#recipes">Patterns you can copy</a>).</p>
+      <table class="policy-table">
+        <caption class="sr-only">Examples of one rule deciding</caption>
+        <thead><tr><th scope="col">Rule</th><th scope="col">Notification</th><th scope="col">Rings?</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Words: urgent. Never ring: resolved</th><td data-label="Notification">Kimmie: urgent, checkout is down</td><td data-label="Rings?">Yes, “urgent”</td></tr>
+          <tr><th scope="row">Words: urgent. Never ring: resolved</th><td data-label="Notification">Kimmie: urgent issue resolved</td><td data-label="Rings?">No, “resolved” stops it</td></tr>
+          <tr><th scope="row">People: Max</th><td data-label="Notification">Max: are you up?</td><td data-label="Rings?">Yes, from Max</td></tr>
+          <tr><th scope="row">People: Max</th><td data-label="Notification">Brad: tell Max to call me</td><td data-label="Rings?">No, Max is only mentioned</td></tr>
+          <tr><th scope="row">Pattern: order #\d+</th><td data-label="Notification">New order #10482 from Brad</td><td data-label="Rings?">Yes, “order #10482”</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="article-part" aria-labelledby="words">
+      <h2 id="words">Words</h2>
+      <p>Words are for text you can list. A word can be one word, a phrase such as “call me”, or a term such as “@here”. RingMeFor is forgiving about how it's written:</p>
+      <table class="policy-table">
+        <caption class="sr-only">How words match</caption>
+        <thead><tr><th scope="col">What you add</th><th scope="col">Also matches</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>urgent</code></th><td data-label="Also matches">URGENT, Urgent</td><td data-label="Why">Capital letters never matter</td></tr>
+          <tr><th scope="row"><code>cafe</code></th><td data-label="Also matches">Café</td><td data-label="Why">Accents never matter</td></tr>
+          <tr><th scope="row"><code>outage</code></th><td data-label="Also matches">outages, outage's</td><td data-label="Why">A plural or 's on the end is allowed</td></tr>
+          <tr><th scope="row"><code>sev1</code></th><td data-label="Also matches">SEV-1, sev 1</td><td data-label="Why">A hyphen or space between letters and numbers is optional</td></tr>
+          <tr><th scope="row"><code>follow-up</code></th><td data-label="Also matches">follow up, followup</td><td data-label="Why">Hyphens and spaces between words are optional</td></tr>
+          <tr><th scope="row"><code>@here</code></th><td data-label="Also matches">@here in “@here deploy failed”</td><td data-label="Why">Symbols are kept, and it matches next to spaces and punctuation</td></tr>
+          <tr><th scope="row"><code>緊急</code></th><td data-label="Also matches">緊急 anywhere in the text</td><td data-label="Why">Chinese, Japanese and Thai have no spaces, so they match anywhere</td></tr>
+        </tbody>
+      </table>
+      <p>Tips:</p>
+      <ul class="plain-list">
+        <li>Copy the exact wording from a real notification. “Payment received” and “You received a payment” are different phrases.</li>
+        <li>Prefer a short, distinctive phrase over a common word. “database unreachable” is safer than “database”.</li>
+        <li>Add the variants people actually type: “asap”, “urgent”, “emergency”.</li>
+      </ul>
+    </section>
+
+    <section class="article-part" aria-labelledby="whole-words">
+      <h2 id="whole-words">Match whole words only</h2>
+      <p>It's under <strong>Advanced matching</strong> and starts on. With it on, a word must stand on its own: “urgent” doesn't match “nonurgent”, and “down” doesn't match “download” or “countdown”.</p>
+      <p>Turn it off only when you want a word to match inside longer words, such as “deploy” matching “redeployed”. It applies to Words and Never ring. People always match whole names, and patterns follow their own rules (add <code>\b</code>, below).</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="people">
+      <h2 id="people">People</h2>
+      <p>People ring for messages <em>from</em> someone, not messages that mention them. A notification is from a person when their name, as a whole word, is in:</p>
+      <ul class="plain-list">
+        <li>the sender, title or subtitle, such as a WhatsApp title “Max”, or</li>
+        <li>the start of a line of the text, such as “Max: are you up?” in a group chat or “Max sent you a message”. A “~” before the name, which some chat apps show for people not in your contacts, is fine.</li>
+      </ul>
+      <p>Add the name the way the app shows it. If WhatsApp shows “Max Belfort”, “Max” works too, because it's a whole word in the title. If the app shows a nickname or an emoji in the name, add that.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="patterns">
+      <h2 id="patterns">Patterns</h2>
+      <p>Patterns are for text that changes, which Words can't list: order numbers, ticket IDs, amounts, priority levels. They're <a href="https://developer.apple.com/documentation/foundation/nsregularexpression">regular expressions</a>, the same kind used in code editors and spreadsheets.</p>
+      <h3>Add a pattern</h3>
+      <ol class="steps">
+        <li><div>Open RingMeFor, tap the app, then tap the rule.</div></li>
+        <li><div>Set <strong>Ring for</strong> to <strong>Only certain words or people</strong>.</div></li>
+        <li><div>Open <strong>Advanced matching</strong>. Type the pattern in the field that says <strong>Add a pattern, like order #\d+</strong>, then tap <strong>Add</strong>.
+          <figure class="shot"><img src="../images/app/rule.webp" width="660" height="1434" loading="lazy" decoding="async" alt="RingMeFor's Edit Rule screen, with Words, People, Advanced matching and Never ring if it mentions."><figcaption>Advanced matching is below People on the Edit Rule screen.</figcaption></figure></div></li>
+        <li><div>If <strong>Add</strong> stays grey, the pattern isn't valid yet. The note under the field says why.</div></li>
+        <li><div>Tap <strong>Save</strong>, then test it (see <a href="#test">Test a rule</a>).</div></li>
+      </ol>
+      <h3>The pieces you'll use most</h3>
+      <table class="policy-table">
+        <caption class="sr-only">Regular expression pieces</caption>
+        <thead><tr><th scope="col">Piece</th><th scope="col">Means</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>\d</code></th><td data-label="Means">Any digit</td><td data-label="Example"><code>\d\d</code> matches “42”</td></tr>
+          <tr><th scope="row"><code>+</code></th><td data-label="Means">One or more of the thing before it</td><td data-label="Example"><code>#\d+</code> matches “#7” and “#10482”</td></tr>
+          <tr><th scope="row"><code>?</code></th><td data-label="Means">The thing before it is optional</td><td data-label="Example"><code>sev ?1</code> matches “sev1” and “sev 1”</td></tr>
+          <tr><th scope="row"><code>[0-2]</code></th><td data-label="Means">One character from a range</td><td data-label="Example"><code>P[0-2]</code> matches P0, P1 and P2</td></tr>
+          <tr><th scope="row"><code>a|b</code></th><td data-label="Means">Either side</td><td data-label="Example"><code>down|outage</code> matches either word</td></tr>
+          <tr><th scope="row"><code>( )</code></th><td data-label="Means">Groups a part</td><td data-label="Example"><code>(above|below) \d</code> matches “above 100000”</td></tr>
+          <tr><th scope="row"><code>\b</code></th><td data-label="Means">A word edge</td><td data-label="Example"><code>\bP1\b</code> matches “P1” but not “SP1”</td></tr>
+          <tr><th scope="row"><code>.</code></th><td data-label="Means">Any one character except a line break</td><td data-label="Example"><code>v.2</code> matches “v.2”, “v-2” and “v12”</td></tr>
+          <tr><th scope="row"><code>\</code></th><td data-label="Means">Makes the next symbol literal</td><td data-label="Example"><code>\$</code> matches a dollar sign</td></tr>
+          <tr><th scope="row"><code>^ $</code></th><td data-label="Means">The start and end of the whole notification</td><td data-label="Example"><code>^Down</code> needs the title to start with Down</td></tr>
+          <tr><th scope="row"><code>(?m)</code></th><td data-label="Means">Makes ^ and $ work per line</td><td data-label="Example"><code>(?m)^Down</code> matches any line starting with Down</td></tr>
+          <tr><th scope="row"><code>(?s)</code></th><td data-label="Means">Lets . cross line breaks</td><td data-label="Example">Used with the two-things-together recipe</td></tr>
+        </tbody>
+      </table>
+      <h3>How patterns behave in RingMeFor</h3>
+      <ul class="plain-list">
+        <li><strong>Capital letters never matter.</strong> <code>ops-\d+</code> also matches “OPS-142”, and <code>[A-Z]</code> also matches lowercase letters.</li>
+        <li><strong>They match anywhere</strong> in the title, subtitle and text. Add <code>\b</code> at the edges for whole words, because <strong>Match whole words only</strong> doesn't apply to patterns.</li>
+        <li><strong>No other forgiveness.</strong> Unlike Words, patterns don't ignore accents, plurals or hyphens. Write those in: <code>outages?</code>, <code>sev-?1</code>.</li>
+        <li><strong>Lines:</strong> the title, subtitle and text are separate lines, so <code>^</code> is the start of the title unless you add <code>(?m)</code>.</li>
+        <li><strong>Limits that keep your iPhone fast:</strong> a pattern can be up to 200 characters. A repeat inside a repeated group, such as <code>(a+)+</code>, is refused, because it can take minutes on some text. Patterns read the first 2,000 characters, and one that takes longer than 0.05 seconds counts as no match.</li>
+        <li><strong>History</strong> shows a pattern match between slashes, such as <code>/order #\d+/</code>, so you can tell which part of a rule rang.</li>
+      </ul>
+    </section>
+
+    <section class="article-part" aria-labelledby="recipes">
+      <h2 id="recipes">Patterns you can copy</h2>
+      <p>Each one was tested against the notifications in the table. Check yours with <a href="#test">Why Didn't It Ring?</a>, because every app words things its own way.</p>
+      <table class="policy-table">
+        <caption class="sr-only">Tested patterns</caption>
+        <thead><tr><th scope="col">Pattern</th><th scope="col">Rings for</th><th scope="col">Stays quiet for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>order #\d+</code></th><td data-label="Rings for">New order #10482 from Brad</td><td data-label="Stays quiet for">Your order is on its way</td></tr>
+          <tr><th scope="row"><code>\bP[0-2]\b</code></th><td data-label="Rings for">P1: Checkout returns 500</td><td data-label="Stays quiet for">P3: Typo on the pricing page; SP2 notes</td></tr>
+          <tr><th scope="row"><code>\bsev ?[12]\b</code></th><td data-label="Rings for">SEV1 Database unreachable; sev 2 login errors</td><td data-label="Stays quiet for">SEV3 slow dashboard</td></tr>
+          <tr><th scope="row"><code>\b[a-z]{2,5}-\d+\b</code></th><td data-label="Rings for">OPS-142 assigned to you</td><td data-label="Stays quiet for">Sprint review moved</td></tr>
+          <tr><th scope="row"><code>(₱|PHP) ?\d{1,3},\d{3}</code></th><td data-label="Rings for">You have received ₱12,500.00 from Max</td><td data-label="Stays quiet for">You have received ₱500.00 from Max</td></tr>
+          <tr><th scope="row"><code>\$\d{1,3},\d{3}</code></th><td data-label="Rings for">Donnie sent you $1,250.00 USD</td><td data-label="Stays quiet for">Donnie sent you $85.00 USD</td></tr>
+          <tr><th scope="row"><code>\b(above|below) \d</code></th><td data-label="Rings for">BTCUSD crossed above 100000</td><td data-label="Stays quiet for">Your alert was edited</td></tr>
+          <tr><th scope="row"><code>(?m)^down\b</code></th><td data-label="Rings for">A line that starts “Down: api.example.com”</td><td data-label="Stays quiet for">Monitor is UP. Was down for 4 min</td></tr>
+          <tr><th scope="row"><code>🚨|🔴</code></th><td data-label="Rings for">🚨 Payments are failing</td><td data-label="Stays quiet for">✅ Deploy finished</td></tr>
+          <tr><th scope="row"><code>(?s)(?=.*\bacme\b)(?=.*\burgent\b)</code></th><td data-label="Rings for">Acme Corp: URGENT, contract needs your signature</td><td data-label="Stays quiet for">Acme Corp: weekly newsletter; Urgent: lunch order</td></tr>
+        </tbody>
+      </table>
+      <p>The amount patterns ring for 1,000 or more, because they need a comma after one to three digits. The last pattern is the way to need two things together: each <code>(?=.*…)</code> part must be found somewhere, in any order. Swap in your own words.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="never">
+      <h2 id="never">Never ring if it mentions</h2>
+      <p>These words stop the rule, even when Words, People or a pattern match, and even on <strong>Every notification</strong>. They match the same forgiving way as Words, and follow <strong>Match whole words only</strong>.</p>
+      <ul class="plain-list">
+        <li>Monitoring: “resolved”, “recovered”, “acknowledged”, “is up”.</li>
+        <li>Home cameras: “armed”, “disarmed”, “motion” if you only want people.</li>
+        <li>Chat: “test”, “ignore”, a bot's name, or a channel you don't care about.</li>
+      </ul>
+      <p>Never ring has no patterns of its own. To stop a whole family of messages, add the words they share.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="several">
+      <h2 id="several">When several rules match</h2>
+      <p>An app can have several rules, and a group's rules can cover several apps. RingMeFor tries the stronger rules first:</p>
+      <ol class="steps">
+        <li><div>A rule that rings again before one that doesn't.</div></li>
+        <li><div>A rule that rings straight away before one that vibrates first or only vibrates, then the louder one.</div></li>
+        <li><div>A rule for certain words or people before one for every notification.</div></li>
+        <li><div>Otherwise, the order in the list.</div></li>
+      </ol>
+      <p>The first rule that matches and is allowed to ring wins, and only one alarm rings for a notification. So a narrow, loud rule (“Outages”, ring again) and a broad, gentle one (“Everything else”, vibrate first) can sit side by side: an outage gets the loud alarm.</p>
+    </section>
+
+    <section class="article-part" aria-labelledby="test">
+      <h2 id="test">Test a rule before you rely on it</h2>
+      <ol class="steps">
+        <li><div>In RingMeFor, tap the app, then <strong>Why Didn't It Ring?</strong></div></li>
+        <li><div>Under <strong>Check a message</strong>, type what the notification would show: the title in <strong>From</strong>, the message in <strong>Message</strong>.</div></li>
+        <li><div>RingMeFor says at once whether it would ring, and which rule and which word, person or pattern matched. Nothing is sent or saved.</div></li>
+        <li><div>Try a message that <em>should</em> ring and one that <em>shouldn't</em>, like the pairs in the tables above.</div></li>
+        <li><div>Then send a real one with your iPhone locked, and check <strong>History</strong>.
+          <figure class="shot"><img src="../images/app/history.webp" width="660" height="1434" loading="lazy" decoding="async" alt="RingMeFor's History, listing which notifications rang and which stayed quiet, and why."><figcaption>History shows what rang, what stayed quiet, and why.</figcaption></figure></div></li>
+      </ol>
+    </section>
+
+    <section class="article-part" aria-labelledby="fixes">
+      <h2 id="fixes">When it rings for the wrong thing, or doesn't ring</h2>
+      <table class="policy-table">
+        <caption class="sr-only">Common matching problems</caption>
+        <thead><tr><th scope="col">What happens</th><th scope="col">Likely cause</th><th scope="col">Fix</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Rings for “nonurgent” or “download”</th><td data-label="Likely cause">Match whole words only is off</td><td data-label="Fix">Turn it on, or add the longer word to Never ring</td></tr>
+          <tr><th scope="row">Rings when someone only mentions a person</th><td data-label="Likely cause">The name is under Words</td><td data-label="Fix">Move it to People</td></tr>
+          <tr><th scope="row">A pattern never matches</th><td data-label="Likely cause">It needs exact text, or a plural or accent</td><td data-label="Fix">Copy the real wording; add <code>s?</code> or the accented letter</td></tr>
+          <tr><th scope="row">A pattern matches inside other words</th><td data-label="Likely cause">No word edges</td><td data-label="Fix">Add <code>\b</code> at both ends</td></tr>
+          <tr><th scope="row">Add stays grey</th><td data-label="Likely cause">The pattern is invalid, too long, or has a repeat inside a repeat</td><td data-label="Fix">Read the note under the field and simplify</td></tr>
+          <tr><th scope="row">Matches in Check a message, but a real one stays quiet</th><td data-label="Likely cause">The real notification is worded differently, or a setting held it back</td><td data-label="Fix">Open History: it says what arrived and why it didn't ring</td></tr>
+          <tr><th scope="row">Rings for resolved alerts too</th><td data-label="Likely cause">Nothing stops them</td><td data-label="Fix">Add “resolved” and “recovered” to Never ring</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="article-part" aria-labelledby="limits">
+      <h2 id="limits">What it can't do</h2>
+      <ul class="plain-list">
+        <li>It only sees what the notification shows. If an app sends “New message” with no text, only the title can match.</li>
+        <li>It matches text, not meaning. “The server is fine, no outage” still contains “outage”: add “no outage” to Never ring if that happens.</li>
+        <li>It's a backup for messages you care about, not a replacement for a paging tool your work requires.</li>
+      </ul>
+    </section>
+
+    <section class="article-part" aria-labelledby="checklist">
+      <h2 id="checklist">Quick checklist</h2>
+      <ul class="checklist">
+        <li>Ring for is set to Only certain words or people, unless you want everything.</li>
+        <li>Words are copied from real notifications, and names are under People.</li>
+        <li>Match whole words only is on, unless you need words inside words.</li>
+        <li>Patterns have <code>\b</code> at the edges where needed, and spell out plurals.</li>
+        <li>Never ring has the words for messages you don't want, like “resolved”.</li>
+        <li>You've checked one message that should ring and one that shouldn't, then run a locked-phone test.</li>
+      </ul>
+    </section>
+
+    <div class="article-about">
+      <p>Lance Mikaelo Enriquez makes RingMeFor. RingMeFor is his app, so weigh what this guide says about it with that in mind.</p>
+      <p>iOS changes. If a step here no longer matches your iPhone, write to <a href="mailto:lancemikaelo.enriquez@gmail.com?subject=Guide%20correction">lancemikaelo.enriquez@gmail.com</a>.</p>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="More">
+      <a href="../help.html">Help</a>
+      <a href="./">Guides</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../press.html">Press</a>
+      <a href="mailto:lancemikaelo.enriquez@gmail.com">lancemikaelo.enriquez@gmail.com</a>
+    </nav>
+    <fieldset class="appearance">
+      <legend>Appearance</legend>
+      <div class="segment">
+        <label><input type="radio" name="appearance" value="system"><span>System</span></label>
+        <label><input type="radio" name="appearance" value="light"><span>Light</span></label>
+        <label><input type="radio" name="appearance" value="dark"><span>Dark</span></label>
+      </div>
+    </fieldset>
+    <p>© 2026 Lance Mikaelo Enriquez</p>
+    <p>This site sets no cookies and loads nothing from other servers. Light or Dark, once picked, is kept in this browser only.</p>
+    <p>Apple, iPhone, Apple Watch and Dynamic Island are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. Other apps named on this site belong to their owners. RingMeFor isn't affiliated with them.</p>
+  </div>
+</footer>
+<script src="../scroll.js?v=4484f1fb" defer></script>
+<script src="../theme.js?v=ffcca006" defer></script>
+</body>
+</html>
