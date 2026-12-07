@@ -82,7 +82,7 @@
     if (query && !found) {
       empty.appendChild(document.createTextNode("Nothing here mentions “" + input.value.trim() + "”. "));
       var mail = document.createElement("a");
-      mail.href = "mailto:lancemikaelo.enriquez@gmail.com?subject=RingMeFor%20support";
+      mail.href = "mailto:support@ringmefor.com?subject=RingMeFor%20support";
       mail.textContent = "Email me";
       empty.appendChild(mail);
       empty.appendChild(document.createTextNode(" and I'll answer."));
